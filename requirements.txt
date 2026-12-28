@@ -1,0 +1,4 @@
+numpy
+scipy
+pillow
+pulse2percept==0.11.0

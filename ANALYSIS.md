@@ -66,3 +66,12 @@ Which measurement of a person matters most? Using 40 made-up eyes drawn evenly f
 ## What this cannot show
 
 It is a simulation. No implant user or any other person has been tested. It does not model fading, flicker, eye movement or learning, and it is not advice for anyone with an implant.
+
+## Changes to the plan
+
+Added after the main result was known.
+
+- **The set shown on the page.** The main test let symbols differ only by where they sit on the implant, and six of the 26 came out as the same horizontal line at different heights. That is fine for a simulated reader but unlikely to work for a person whose eyes move. We first tried moving every picture to its centre (`no_position_clue` in results/checks.json). That still gave near twins, three tents and three Vs. So we added `science/shapes.py`: two symbols count as different only if they differ after sliding one over the other to their best match, and the reader allows the symbol to be up to four degrees away in any direction. It uses the first 1,000 shapes of the pool and a one-degree grid, for speed. The main result is still the one from the planned test.
+- **Extra checks**: the two above, and smoothing across the horizontal midline, which newer versions of pulse2percept do by default.
+- **The 40 made-up eyes** use a one-degree picture grid, not half a degree, for speed. On the four real eyes the two grids give the same share kept to within one percentage point.
+- **The unsure reader**: the plan did not say how unsure. We used up to one degree in any direction.
