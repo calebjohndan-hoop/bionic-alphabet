@@ -8,7 +8,7 @@
 
 ## The question
 
-A retinal implant doesn't draw neat dots. Each electrode also sets off nerve fibres running past it, so the person sees a streak, and the streaks differ in every eye. Lesner and Beyeler (SymbolSight, 2026) showed in simulation that easier symbols beat normal letters. They used one generic eye and left personal alphabets as future work. This project tests that open part, using the published measurements of four real implant users.
+A retinal implant doesn't draw neat dots. Each electrode also sets off nerve fibres running past it, so the person sees a streak, and the streaks differ in every eye. Lesner and Beyeler (SymbolSight, 2026) showed in simulation that easier symbols beat normal letters. They used three generic levels of blur, not any real person's eye, and left user-specific maps as future work. This project tests that open part, using the published measurements of four real implant users.
 
 ## Results
 
@@ -18,13 +18,13 @@ Noise tolerance, as a share of a set made for that eye:
 |---|---|---|---|
 | Main result | 96% | 91% | 48% |
 | Symbol can land up to one degree off | 97% | 90% | 50% |
-| Symbol can land anywhere, so only shape helps | 97% | 92% | 63% |
+| Symbol can land up to four degrees off, and symbols must differ in shape | 97% | 92% | 63% |
 | One in ten electrodes dead | 96% | 90% | 49% |
 | Picture only on or off | 98% | 95% | 61% |
 | Other published implant positions | 96% | 91% | 49% |
 | Midline edge smoothed | 95% | 90% (89.8) | 47% |
 
-The rule, fixed first, was that 90% on average means one alphabet is enough. The set made for the four real eyes also kept 97.5% on average in 40 made-up eyes.
+The rule, fixed first, was that 90% on average means one alphabet is enough. The set made for the four real eyes also kept 97.5% on average in 40 made-up eyes. The exact alphabet on the site, tested with the strictest reader, beat normal letters in all 40 of those eyes, by 1.3 to 1.7 times.
 
 **Where the model is wrong.** With noise set to match real Argus II users on straight letters (72.3%), it predicts 78.0% on slanted and round letters. Real users scored 55.0%. So use these numbers to rank alphabets, not to forecast how well a person would read.
 
@@ -43,10 +43,12 @@ To repeat the science (Python 3.10 or newer, and gcc):
 pip install -r requirements.txt
 python tests/test_model.py    # our model against pulse2percept
 python tests/test_reader.py   # the reader against cases with known answers
+python tests/recheck_main.py  # main result again with pulse2percept and a second reader
 python science/study.py       # main result, about 1 minute
 python science/checks.py      # robustness checks, about 6 minutes
 python science/shapes.py      # strictest check and the 26 symbols, about 6 minutes
 python science/virtual.py     # 40 made-up eyes, about 20 minutes
+python science/shapes_virtual.py  # the site's alphabet in those eyes, about 13 minutes
 python science/export.py      # numbers for the site
 python science/figures.py     # figures (also needs matplotlib)
 ```
@@ -59,6 +61,7 @@ python science/figures.py     # figures (also needs matplotlib)
 | `science/alphabets.py` | Letters, braille and the pool of new shapes |
 | `science/reader.py` | The simulated reader and the symbol picker |
 | `results/` | Every number behind the paper and the site |
+| `docs/alphabet.csv` | The 26 symbols: which electrodes to switch on for each letter |
 | `docs/` | The website. `docs/js/model.js` runs the same model live |
 | `ANALYSIS.md` | The plan, uploaded first, and every change to it |
 
@@ -75,7 +78,7 @@ Simulation only. No implant user or any other person has tested these symbols. F
 - Lauritzen and others 2012, [visual braille with a retinal implant](https://doi.org/10.3389/fnins.2012.00168)
 - Jansonius and others 2009, [nerve fibre paths](https://doi.org/10.1016/j.visres.2009.04.029)
 - Watson 2014, [visual angle to retina](https://doi.org/10.1167/14.7.15)
-- Fonts: [Jost](https://github.com/indestructible-type/Jost) and [Atkinson Hyperlegible Next](https://www.brailleinstitute.org/freefont/), SIL Open Font License
+- Fonts: [Jost](https://github.com/indestructible-type/Jost) and [Atkinson Hyperlegible Next](https://www.brailleinstitute.org/freefont/), SIL Open Font License (texts in `docs/fonts/`)
 
 ## AI use
 

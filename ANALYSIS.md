@@ -75,3 +75,5 @@ Added after the main result was known.
 - **Extra checks**: the two above, and smoothing across the horizontal midline, which newer versions of pulse2percept do by default.
 - **The 40 made-up eyes** use a one-degree picture grid, not half a degree, for speed. On the four real eyes the two grids give the same share kept to within one percentage point.
 - **The unsure reader**: the plan did not say how unsure. We used up to one degree in any direction.
+- **A correction.** The question above says SymbolSight used "one generic eye". That is wrong. It used three generic levels of distortion, and no individual person's eye. The gap we test is the same.
+- **Two later checks.** `science/shapes_virtual.py` tries the alphabet shown on the page in the 40 made-up eyes. We also recomputed the main result with pulse2percept's own pictures and a separately written reader, with five different sets of random noise. The shared sets kept 96.1% to 96.4% on average, and normal letters 48.1% to 48.2%.
