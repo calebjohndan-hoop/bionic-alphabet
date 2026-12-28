@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bionic Alphabet: can one alphabet work for every bionic eye?</title>
+<meta name="description" content="A simulation study with a live demo. See letters the way four people's retinal implants would show them, and see why one shared alphabet is enough.">
+<meta property="og:title" content="Bionic Alphabet">
+<meta property="og:description" content="Can one alphabet work for every bionic eye? Try the simulation.">
+<meta property="og:image" content="https://calebjohndan-hoop.github.io/bionic-alphabet/cover.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#answer">Skip to the answer</a>
+<header class="top">
+  <section class="chart" aria-labelledby="title">
+    <h1 id="title"><span class="l1">One</span> <span class="l2">alphabet</span> <span class="l3">for every bionic</span> <span class="l4">eye?</span></h1>
+    <p>An eye implant doesn't draw neat dots. Each electrode lights up nerve fibres running past it, so the person sees a streak. The streaks are different in every eye.</p>
+    <p>So if we design letters that are easier to read through an implant, does every person need their own set? I simulated the eyes of four real patients to find out.</p>
+    <p><strong>No. One shared set handles 96% as much noise as a personal one.</strong> <a href="#answer">See the evidence</a></p>
+  </section>
+  <section class="inside" aria-label="Simulator">
+    <div class="controls">
+      <label class="word">Type a word <input id="word" value="READ" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+      <fieldset id="eyes"><legend>Whose eye</legend></fieldset>
+      <fieldset id="sets"><legend>Which alphabet</legend></fieldset>
+    </div>
+    <div class="pair">
+      <figure><canvas id="seen" width="640" height="560" role="img" aria-label="What the person would see"></canvas><figcaption id="seenCap">What the model says they see</figcaption></figure>
+      <figure><div id="grid" class="grid" role="group" aria-label="The 60 electrodes. Press one to switch it on or off."></div><figcaption>What the implant sends. Press the dots to draw your own.</figcaption></figure>
+    </div>
+    <div id="strip" class="strip" aria-label="Your word, letter by letter"></div>
+  </section>
+</header>
+
+<main>
+<section id="four">
+  <h2>The same letter, four different eyes</h2>
+  <img src="eyes.png" width="1870" height="697" alt="Top row: the letter R as sent to the implant, then as each of four people would see it. Each version is tilted and smeared differently, and person 3's breaks into thin stripes. Bottom row: the new symbol for R, which keeps a clear zigzag shape in all four eyes.">
+</section>
+<section id="play">
+  <h2>Try reading with this eye</h2>
+  <p>You get ten noisy flashes: five normal letters, then five of the new symbols, with the same amount of noise. Pick the picture that matches. You don't need to learn the symbols first.</p>
+  <div id="game"><button id="start" class="go">Start the ten flashes</button></div>
+</section>
+
+<section id="answer">
+  <h2>One shared alphabet is enough</h2>
+  <p>I measured how much noise each alphabet can take before a simulated reader drops to 72.3% correct. For each eye, 100% is the set made for that eye. The shared set was made <em>without</em> that eye, so it's a fair test.</p>
+  <div id="kept" class="plot"></div>
+  <p>Before running this, I wrote down a rule: if the shared set kept at least 90%, one alphabet would be enough. It kept <strong id="k-shared"></strong> on average. Even the worst eye kept <strong id="k-worst"></strong>. The plan was <a href="https://github.com/calebjohndan-hoop/bionic-alphabet/commits/main/ANALYSIS.md">uploaded to GitHub before the results existed</a>.</p>
+  <p>Normal capital letters kept only <strong id="k-latin"></strong>. So most of the gain comes from dropping normal letters, and very little comes from making the set personal.</p>
+  <details><summary>See the numbers</summary><div id="keptTable"></div></details>
+</section>
+
+<section id="symbols">
+  <h2>The 26 symbols</h2>
+  <p>These come from the strictest check. In the main test, six symbols were the same line at different heights. My simulated reader could tell them apart, but a person whose eyes move probably couldn't. So here two symbols only count as different if they still look different after sliding one over the other. The set handles <strong id="gain"></strong> times as much noise as normal letters across the four eyes.</p>
+  <p>Each letter got the symbol that looks most like it, to make them easier to learn. Press one to load it into the simulator.</p>
+  <div id="alphabet" class="alphabet"></div>
+</section>
+
+<section id="break">
+  <h2>I tried to break the result</h2>
+  <p>Each row repeats the test with something changed. The numbers are how much noise each alphabet could take, compared with a set made for that eye.</p>
+  <div id="checks"></div>
+  <p>In the last row one eye slips just under 90%. The rule was about the average, so the answer stands, but that's as close as it gets.</p>
+  <h3>Which measurement of the eye matters?</h3>
+  <p id="virtual"></p>
+  <div id="virtualPlot" class="plot"></div>
+  <p>Only the width of the streaks made a real difference, and a small one. The set made from the four real eyes also worked on these new ones: it kept <strong id="v-mean"></strong> on average and <strong id="v-min"></strong> at worst.</p>
+</section>
+
+<section id="wrong">
+  <h2>Where the model gets people wrong</h2>
+  <p>Real Argus II users took a letter test in 2013. I set the noise so my simulated reader matched them on the first group of letters, then checked the other two.</p>
+  <div id="people" class="plot"></div>
+  <p>For the third group it saw the score fall, but only about half as far as it really did. It missed the second group badly. Real people struggled with slanted and round letters, and my reader found them easy. It sees the whole letter at once and knows every shape perfectly. Real users move their heads to scan, and the picture fades.</p>
+  <p>The comparison between alphabets doesn't use this noise setting, so the main answer doesn't depend on it. But don't read these scores as a forecast of how well a real person would do.</p>
+</section>
+
+<section id="how">
+  <h2>How it works</h2>
+  <ol>
+    <li><strong>Four eyes.</strong> The spread of each person's streaks, their implant's position and its angle come from published measurements of four Argus implant users.</li>
+    <li><strong>What they see.</strong> The axon map model works out the picture for any set of electrodes. My version matches the reference software, pulse2percept, to within 0.01% of peak brightness. The pictures on this page are also smoothed along the middle, as newer versions of that software do.</li>
+    <li><strong>New symbols.</strong> The program made 4,000 connected stroke shapes and kept the 26 that are hardest to mix up.</li>
+    <li><strong>A simulated reader.</strong> It knows all 26 pictures, sees one with random noise added, and picks the closest match.</li>
+  </ol>
+  <h3>What this can't tell you</h3>
+  <ul>
+    <li>No implant user or any other person has tested these symbols. This is a simulation.</li>
+    <li>Four eyes is a small group. Person 1 really had an older 16 electrode implant, and I simulated the newer 60 electrode one in that eye.</li>
+    <li>It leaves out fading, flicker, eye movement and how long the symbols take to learn.</li>
+    <li>Argus II stopped being made in 2019, though more than 350 people had been given a Second Sight implant. The same streaks would affect any implant that sits on the inner surface of the retina, where these fibres run.</li>
+    <li>This isn't medical advice for anyone with an implant.</li>
+  </ul>
+  <h3>What was already known</h3>
+  <p>SymbolSight (Lesner and Beyeler, 2026) showed in simulation that swapping letters for easier symbols helps. It used one generic eye and left personal alphabets as future work. This project tests that open part. In 2012 one real Argus II user read braille shapes sent straight to his implant, getting 89% of single letters right.</p>
+</section>
+
+<section id="sources">
+  <h2>Sources</h2>
+  <ul class="refs">
+    <li>Beyeler M and others (2019). A model of ganglion axon pathways accounts for percepts elicited by retinal implants. <i>Scientific Reports</i> 9:9199. <a href="https://doi.org/10.1038/s41598-019-45416-4">doi.org/10.1038/s41598-019-45416-4</a>. The four eyes, Tables 2 and 3.</li>
+    <li>Beyeler M and others (2017). pulse2percept: A Python-based simulation framework for bionic vision. <i>Proc. SciPy</i>. <a href="https://github.com/pulse2percept/pulse2percept">github.com/pulse2percept/pulse2percept</a>. Used to check my model.</li>
+    <li>da Cruz L and others (2013). The Argus II epiretinal prosthesis system allows letter and word reading and long-term function in patients with profound vision loss. <i>Br J Ophthalmol</i> 97:632. <a href="https://doi.org/10.1136/bjophthalmol-2012-301525">doi.org/10.1136/bjophthalmol-2012-301525</a>. Real reading scores.</li>
+    <li>Lesner J, Beyeler M (2026). SymbolSight: Minimizing inter-symbol interference for reading with prosthetic vision. <i>IEEE EMBC</i>. <a href="https://arxiv.org/abs/2601.17326">arxiv.org/abs/2601.17326</a></li>
+    <li>Lauritzen TZ and others (2012). Reading visual braille with a retinal prosthesis. <i>Front Neurosci</i> 6:168. <a href="https://doi.org/10.3389/fnins.2012.00168">doi.org/10.3389/fnins.2012.00168</a></li>
+    <li>Jansonius NM and others (2009). A mathematical description of nerve fiber bundle trajectories and their variability in the human retina. <i>Vision Research</i> 49:2157. <a href="https://doi.org/10.1016/j.visres.2009.04.029">doi.org/10.1016/j.visres.2009.04.029</a></li>
+    <li>Watson AB (2014). A formula for human retinal ganglion cell receptive field density as a function of visual field location. <i>J Vision</i> 14(7):15. <a href="https://doi.org/10.1167/14.7.15">doi.org/10.1167/14.7.15</a></li>
+    <li>Strickland E, Harris M (2022). Their bionic eyes are now obsolete and unsupported. <i>IEEE Spectrum</i>. <a href="https://spectrum.ieee.org/bionic-eye-obsolete">spectrum.ieee.org/bionic-eye-obsolete</a></li>
+  </ul>
+  <p>Fonts: Jost and Atkinson Hyperlegible Next, both under the SIL Open Font License. <a href="https://github.com/calebjohndan-hoop/bionic-alphabet">Code, tests and data</a>, <a href="paper.pdf">short paper (PDF)</a>.</p>
+  <p>I used Claude for research and coding. I chose the idea and reviewed the work.</p>
+</section>
+</main>
+<script type="module" src="js/app.js"></script>
+<noscript><p style="padding:1rem">The simulator needs JavaScript. The <a href="paper.pdf">paper</a> has the full result.</p></noscript>
+</body>
+</html>
