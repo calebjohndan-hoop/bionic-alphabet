@@ -1,12 +1,15 @@
 import { W, H, XR, YR, STEP } from './model.js';
 const $ = s => document.querySelector(s);
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
-const data = await (await fetch('data.json')).json();
+const status = $('#status');
+const broken = () => { status.hidden = false; status.textContent = 'The simulator couldn’t start. Reload the page, or try a newer browser. The paper linked at the bottom has the full result.'; };
+const data = await fetch('data.json').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).catch(e => { broken(); throw e; });
 const { letters, sets, main } = data;
 const LABEL = { latin: 'Normal letters', shared: 'Shared symbols', braille: 'Braille' };
 
 // ---------- pictures, worked out off the main thread ----------
 const worker = new Worker('js/worker.js', { type: 'module' });
+worker.onerror = broken;
 worker.postMessage({ params: data.eyes });
 const waiting = new Map(); let ticket = 0;
 worker.onmessage = ({ data: d }) => { waiting.get(d.id)(d.pictures); waiting.delete(d.id); };
@@ -67,11 +70,14 @@ async function draw() {
     b.firstChild.style.setProperty('--v', p[e]); b.ariaPressed = p[e] > 0;
     b.ariaLabel = `Electrode ${'ABCDEF'[Math.floor(e / 10)]}${e % 10 + 1}`;
   });
+  const slow = setTimeout(() => { status.textContent = `Working out person ${eye}’s eye...`; status.hidden = false; }, 250);
   const pics = await look(eye, [p, ...[...word].map(pattern)]);
+  clearTimeout(slow);
   if (mine !== turn) return;
+  status.hidden = true;
   paint($('#seen'), pics[0], eye);
   const what = state.own ? 'your own pattern' : word ? `the letter ${word[state.at]}` : 'nothing';
-  $('#seenCap').textContent = `What the model says person ${eye} sees for ${what}. The implant sits at an angle in the eye, so it comes out tilted.`;
+  $('#seenCap').textContent = !state.own && !word ? 'Type a word or press the dots to see something here.' : `What the model says person ${eye} sees for ${what}. The implant sits at an angle in the eye, so it comes out tilted.`;
   $('#seen').ariaLabel = `Simulated view for person ${eye}: ${what}`;
   $('#strip').replaceChildren(...[...word].map((c, i) => {
     const cv = el('canvas', { width: 160, height: 140 }); paint(cv, pics[i + 1], eye);
@@ -96,7 +102,7 @@ letters.split('').forEach((c, i) => {
 });
 
 // ---------- reading game ----------
-const NOISE = 0.65, ROUNDS = 10, box = $('#game');
+const NOISE = 0.5, ROUNDS = 10, box = $('#game');
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 $('#start').onclick = play;
 async function play() {
@@ -147,7 +153,7 @@ function tips(host) {
   });
 }
 function keptChart() {
-  const host = $('#kept'), w = Math.max(320, host.clientWidth), small = w < 560, L = 84, R = 24, row = 54, keys = Object.keys(NAME);
+  const host = $('#kept'), w = Math.max(240, host.clientWidth), small = w < 560, L = 84, R = 24, row = 54, keys = Object.keys(NAME);
   const top = small ? 112 : 64, h = top + 4 * row + 34, X = v => L + v * (w - L - R);
   let s = '';
   keys.forEach((k, i) => { const x = small ? 10 : 10 + (i % 2) * (w / 2), y = small ? 12 + i * 24 : 12 + Math.floor(i / 2) * 25; s += shape[k](x, y) + `<text x="${x + 18}" y="${y + 5.5}" fill="${K}">${NAME[k]}</text>`; });
@@ -160,20 +166,23 @@ function keptChart() {
   host.innerHTML = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="For all four people the shared set keeps over 90 percent of the personal set's noise tolerance. Normal letters keep about half.">${s}</svg>`; tips(host);
 }
 function bars(host, rows, max, fmt, label) { // rows: [name, value, colour]
-  const w = Math.max(320, host.clientWidth), small = w < 560, L = small ? 0 : 265, row = small ? 58 : 40, X = v => v / max * (w - L - 62), h = rows.length * row;
+  const w = Math.max(240, host.clientWidth), small = w < 560, L = small ? 0 : 265, row = small ? 58 : 40, X = v => v / max * (w - L - 62), h = rows.length * row;
   host.innerHTML = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">` + rows.map(([n, v, c], i) => {
     const y = i * row, by = small ? y + 26 : y + 9;
     return `<g data-t="${n}: ${fmt(v)}"><text x="0" y="${small ? y + 18 : y + 25}" fill="${K}">${n}</text><path d="M${L} ${by}h${X(v) - 4}q4 0 4 4v14q0 4 -4 4h${-(X(v) - 4)}z" fill="${c}"/><text x="${L + X(v) + 9}" y="${by + 16.5}" fill="${K}">${fmt(v)}</text></g>`;
   }).join('') + '</svg>'; tips(host);
 }
-const tbl = (head, rows) => `<div class="scroll"><table><thead><tr>${head.map((h, i) => `<th${i ? ' class="n"' : ''}>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td${i ? ' class="n"' : ''}>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
-$('#keptTable').innerHTML = tbl(['Kept, out of 100%', 'Person 1', '2', '3', '4', 'Average'], Object.keys(NAME).map(k => [NAME[k], ...main.kept[k].map(pct), pct(main.mean_kept[k])]));
+const tbl = (name, head, rows) => `<div class="scroll" tabindex="0" role="region" aria-label="${name}"><table><thead><tr>${head.map((h, i) => `<th${i ? ' class="n"' : ''}>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td${i ? ' class="n"' : ''}>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+$('#keptTable').innerHTML = tbl('Main result for each person', ['Kept, out of 100%', 'Person 1', '2', '3', '4', 'Average'], Object.keys(NAME).map(k => [NAME[k], ...main.kept[k].map(pct), pct(main.mean_kept[k])]));
 $('#gain').textContent = `${Math.min(...data.shape_gain).toFixed(1)} to ${Math.max(...data.shape_gain).toFixed(1)}`;
+const N = data.new_eyes;
+$('#new-eyes').textContent = `all ${N.eyes_better} of them, by ${N.min.toFixed(1)} to ${N.max.toFixed(1)} times`;
+if (N.eyes_better !== N.eyes) $('#new-eyes').textContent = `${N.eyes_better} of ${N.eyes}`;
 const C = data.checks, low = c => Math.min(...c.kept.shared);
-$('#checks').innerHTML = tbl(['What I changed', 'Shared set, average', 'Shared set, worst eye', 'Normal letters'], [
+$('#checks').innerHTML = tbl('Main result and six checks', ['What I changed', 'Shared set, average', 'Shared set, worst eye', 'Normal letters'], [
   ['Nothing, the main result', main.mean_kept, Math.min(...main.kept.shared)],
   ['The symbol can land up to one degree off', C.unsure_where.mean_kept, low(C.unsure_where)],
-  ['The symbol can land anywhere, so only shape helps', C.anywhere.mean_kept, low(C.anywhere)],
+  ['The symbol can land up to four degrees off, and symbols must differ in shape', C.anywhere.mean_kept, low(C.anywhere)],
   ['One in ten electrodes is dead', C.dead_electrodes.mean_kept, low(C.dead_electrodes)],
   ['The picture is only on or off, with no shades', C.on_or_off.mean_kept, low(C.on_or_off)],
   ['A different published estimate of where the implants sit', C.other_positions.mean_kept, low(C.other_positions)],
