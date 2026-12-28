@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>One alphabet for every bionic eye?</title>
+<style>
+@font-face{font-family:Jost;font-weight:500;src:url(../docs/fonts/jost-latin-500-normal.woff2)}
+@font-face{font-family:Atk;font-weight:400;src:url(../docs/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2)}
+@font-face{font-family:Atk;font-weight:700;src:url(../docs/fonts/atkinson-hyperlegible-next-latin-700-normal.woff2)}
+@page{size:A4;margin:19mm 20mm 18mm}
+body{font:11pt/1.46 Atk;color:#101418;margin:0}
+h1,h2{font-family:Jost;font-weight:500;line-height:1.15}h1{font-size:25pt;margin:0 0 4pt}h2{font-size:15pt;margin:15pt 0 4pt;break-after:avoid}
+p{margin:0 0 7pt}.by{color:#50585f;border-bottom:3pt solid #c4161c;padding-bottom:8pt;margin-bottom:10pt}
+.abs{border-bottom:3pt solid #00753f;padding-bottom:6pt}
+figure{margin:9pt 0 11pt;break-inside:avoid}figure img{width:100%;display:block}figcaption{font-size:10pt;color:#3a4147;margin-top:4pt}
+table{border-collapse:collapse;width:100%;font-size:10.5pt;margin:6pt 0 10pt;break-inside:avoid}th,td{text-align:right;padding:3.5pt 0 3.5pt 8pt;border-bottom:.6pt solid #cfd5d9}th:first-child,td:first-child{text-align:left;padding-left:0}th{font-weight:400;color:#50585f}
+li{margin-bottom:3pt}ol,ul{margin:0 0 8pt;padding-left:16pt}.refs{font-size:10pt}a{color:inherit}
+</style>
+<h1>One alphabet for every bionic eye?</h1>
+<p class="by">Caleb John Daniel Balakumar. NeuroQuest 2026. Live demo: calebjohndan-hoop.github.io/bionic-alphabet</p>
+<div class="abs"><p><b>Summary.</b> Retinal implants give blind people streaks of light, not neat dots, and the streaks differ from eye to eye. Earlier work showed in simulation that symbols chosen to be easy to tell apart beat normal letters. It left open whether each person would need their own set. I simulated four published implant users' eyes, designed a set of 26 symbols for each, and compared it with a shared set designed without that eye. By a rule fixed in advance, one shared set is enough: it withstands 96% as much noise as a personal set (worst eye 91%), while normal letters withstand 48%. This held in six further checks and in 40 made-up eyes. The simulated reader doesn't match real patients on slanted and round letters, so these results rank alphabets and don't forecast how well anyone would read. No person has tested the symbols.</p></div>
+
+<h2>Why this question</h2>
+<p>In retinitis pigmentosa the light-sensing cells die, but many of the nerve cells behind them survive. An epiretinal implant such as Argus II stimulates those survivors with 60 electrodes. The current also sets off nerve fibres passing underneath, on their way to the optic nerve, from cells that sit further away. The brain places the light where those cells are. So one electrode often looks like a streak along the fibre's path [1].</p>
+<p>This makes reading hard. In a trial with up to 21 users per test, scores were 72.3% on capitals made of straight strokes, but 55.0% and 51.7% on the two harder letter groups [2]. SymbolSight showed in simulation that replacing letters with easier symbols should cut confusion a lot [3]. It used one generic eye, and named user-specific maps and personal codebooks as future work. If every user needs a custom alphabet, that means a fitting session for each person and no shared teaching material. If one works for all, it can be made once and taught to everyone.</p>
+<figure><img src="eyes.png" alt=""><figcaption><b>Figure 1.</b> The same electrodes in four eyes. Top: the letter R. Bottom: the new symbol for R. Everything is tilted because the implant sits at an angle on the retina.</figcaption></figure>
+
+<h2>Method</h2>
+<p><b>Eyes.</b> I used the fitted streak width (rho, 144 to 437 µm) and length (lambda, 500 to 1,420 µm), implant position, angle and optic disc position of the four people in Beyeler et al. [1], Tables 2 and 3. All were simulated with the 60-electrode Argus II layout. Person 1 really had the 16-electrode Argus I.</p>
+<p><b>What is seen.</b> The axon map model [1] gives each point the strongest summed drive along its nerve fibre. Fibre paths follow Jansonius et al. [4] and the conversion from visual angle to retina follows Watson [5]. My code agrees with the reference package pulse2percept 0.11 [6] to within 0.01% of peak brightness on test patterns in all four eyes. Every picture is scaled to the same peak.</p>
+<p><b>Reader.</b> The simulated reader knows all 26 pictures as seen through that eye. It gets one with random noise on every half-degree point, and picks the closest. <b>Noise tolerance</b> is the noise level at which it falls to 72.3% correct, over 20,000 flashes per symbol.</p>
+<p><b>Alphabets.</b> A computer search picked 26 symbols from 4,000 connected stroke shapes, each using 4 to 14 electrodes, to make mix-ups least likely. A <i>personal</i> set is searched for one eye. A <i>shared</i> set is searched for the other three eyes and tested on the one left out. A <i>borrowed</i> set is another single person's. I compared them with capitals in a geometric sans font, like the one in the trial, and with braille.</p>
+<p><b>Rule fixed first.</b> The plan, including the measure and this rule, was uploaded to GitHub before the main analysis ran: if shared sets keep at least 90% of personal noise tolerance on average, one alphabet is enough. Four eyes are too few for a p value, so none is given.</p>
+
+<h2>Result</h2>
+<figure><img src="kept.svg" alt=""><figcaption><b>Figure 2.</b> Noise tolerance of each alphabet, as a share of the set made for that eye.</figcaption></figure>
+<p>Shared sets kept 99%, 97%, 91% and 99% in the four eyes, 96% on average. That passes the rule. Even one other person's set kept 93% on average. Normal letters kept 48% and braille 39%. So nearly all the gain comes from leaving normal letters behind, and little from making the set personal. Person 3 loses most. Their streaks are far thinner than the others', so it's the eye least like the three the set was made for.</p>
+<table><tr><th>What was changed</th><th>Shared, average</th><th>Shared, worst eye</th><th>Normal letters</th></tr>
+<tr><td>Nothing, the main result</td><td>96%</td><td>91%</td><td>48%</td></tr><tr><td>Symbol can land up to one degree off</td><td>97%</td><td>90%</td><td>50%</td></tr><tr><td>Symbol can land anywhere, so only shape helps</td><td>97%</td><td>92%</td><td>63%</td></tr><tr><td>One in ten electrodes dead</td><td>96%</td><td>90%</td><td>49%</td></tr><tr><td>Picture only on or off, no shades</td><td>98%</td><td>95%</td><td>61%</td></tr><tr><td>Implant positions stored in pulse2percept</td><td>96%</td><td>91%</td><td>49%</td></tr><tr><td>Edge along the horizontal midline smoothed</td><td>95%</td><td>90%</td><td>47%</td></tr></table>
+<p>The last check brings one eye to 89.8%, just under 90%, though the average stays above it.</p>
+<p><b>Forty more eyes.</b> I drew 40 made-up eyes from the range of the four real ones. The set made for the four real eyes kept 97.5% on average and 91.5% at worst. Designing with the wrong streak width cost 3.0%. The wrong streak length or implant position cost 0.3% or less. Using an average eye for everyone cost 5.0%.</p>
+
+<h2>The 26 symbols</h2>
+<p>In the main test six symbols were the same horizontal line at different heights. A person whose eyes move probably couldn't use that. So the set below comes from the strictest check, where two symbols count as different only if they still differ after sliding one over the other to their best match. It handles 1.4 to 1.7 times as much noise as normal letters.</p>
+<figure><img src="symbols.svg" alt=""><figcaption><b>Figure 3.</b> One alphabet for all four eyes. Letters were matched to the symbols that look most like them.</figcaption></figure>
+
+<h2>Where the model fails</h2>
+<p>With noise set so the reader matches real users on the straight letters (72.3%), it predicts 78.0% for the slanted and round group, where people scored 55.0%, and 62.8% for the complex group, where they scored 51.7%. The second miss is about half the real drop. The first is in the wrong direction. The reader sees the whole letter at once and knows it perfectly. Real users scan with their heads while the picture fades. The comparison between alphabets doesn't use this noise setting, but it does use the same reader, so the ranking still needs testing with people.</p>
+
+<h2>Limits</h2>
+<ul><li>Simulation only. No implant user, and no other person, has tested these symbols.</li><li>Four eyes, and the 40 extra ones come from the same range.</li><li>No fading, flicker, eye movement or learning. Real learning time could decide whether any new alphabet is worth it.</li><li>The shared set is not claimed to be the best possible. A search can miss better ones.</li><li>Argus II is no longer made. More than 350 people received a Second Sight implant [7]. The fibre problem applies to any implant on the inner surface of the retina. It may not apply to those placed under the retina.</li></ul>
+<h2>What should happen next</h2>
+<p>First, sighted volunteers reading these pictures on a screen, normal letters against the shared set, with learning time measured. Then, if it holds, one session with an implant user. That could work like the 2012 braille study, where one user read shapes sent straight to his implant and got 89% of single letters right [8].</p>
+<h2>References</h2>
+<ol class="refs">
+<li>Beyeler M, Nanduri D, Weiland JD, Rokem A, Boynton GM, Fine I (2019). A model of ganglion axon pathways accounts for percepts elicited by retinal implants. Scientific Reports 9:9199. doi.org/10.1038/s41598-019-45416-4</li>
+<li>da Cruz L and others (2013). The Argus II epiretinal prosthesis system allows letter and word reading and long-term function in patients with profound vision loss. Br J Ophthalmol 97:632-636. doi.org/10.1136/bjophthalmol-2012-301525</li>
+<li>Lesner J, Beyeler M (2026). SymbolSight: Minimizing inter-symbol interference for reading with prosthetic vision. IEEE EMBC. arxiv.org/abs/2601.17326</li>
+<li>Jansonius NM and others (2009). A mathematical description of nerve fiber bundle trajectories and their variability in the human retina. Vision Research 49:2157-2163. doi.org/10.1016/j.visres.2009.04.029</li>
+<li>Watson AB (2014). A formula for human retinal ganglion cell receptive field density as a function of visual field location. Journal of Vision 14(7):15. doi.org/10.1167/14.7.15</li>
+<li>Beyeler M, Boynton GM, Fine I, Rokem A (2017). pulse2percept: A Python-based simulation framework for bionic vision. Proc. SciPy. github.com/pulse2percept/pulse2percept</li>
+<li>Strickland E, Harris M (2022). Their bionic eyes are now obsolete and unsupported. IEEE Spectrum. spectrum.ieee.org/bionic-eye-obsolete</li>
+<li>Lauritzen TZ and others (2012). Reading visual braille with a retinal prosthesis. Frontiers in Neuroscience 6:168. doi.org/10.3389/fnins.2012.00168</li></ol>
+<p>Code, data, tests and the dated plan: github.com/calebjohndan-hoop/bionic-alphabet. I used Claude for research and coding. I chose the idea and reviewed the work.</p>
+</html>

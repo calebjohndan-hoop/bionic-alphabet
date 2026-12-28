@@ -1,0 +1,1426 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="423.508125pt" height="243.38816pt" viewBox="0 0 423.508125 243.38816" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-28T19:07:29.078243</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 243.38816 
+L 423.508125 243.38816 
+L 423.508125 -0 
+L 0 -0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 48.028125 199.78816 
+L 416.308125 199.78816 
+L 416.308125 50.10016 
+L 48.028125 50.10016 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 48.028125 199.78816 
+L 48.028125 50.10016 
+" clip-path="url(#p1c88dc0dd2)" style="fill: none; stroke: #d5dade; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2"/>
+     <g id="text_1">
+      <!-- 0 -->
+      <g style="fill: #101418" transform="translate(45.028125 213.98816) scale(0.1 -0.1)">
+       <defs>
+        <path id="Jost-Regular-7f" d="M 800 2240 
+Q 800 2630 877 2960 
+Q 954 3290 1101 3530 
+Q 1248 3770 1456 3901 
+Q 1664 4032 1920 4032 
+Q 2182 4032 2387 3901 
+Q 2592 3770 2739 3530 
+Q 2886 3290 2963 2960 
+Q 3040 2630 3040 2240 
+Q 3040 1850 2963 1520 
+Q 2886 1190 2739 950 
+Q 2592 710 2387 579 
+Q 2182 448 1920 448 
+Q 1664 448 1456 579 
+Q 1248 710 1101 950 
+Q 954 1190 877 1520 
+Q 800 1850 800 2240 
+z
+M 256 2240 
+Q 256 1568 467 1049 
+Q 678 531 1052 233 
+Q 1427 -64 1920 -64 
+Q 2413 -64 2787 233 
+Q 3162 531 3373 1049 
+Q 3584 1568 3584 2240 
+Q 3584 2912 3373 3430 
+Q 3162 3949 2787 4246 
+Q 2413 4544 1920 4544 
+Q 1427 4544 1052 4246 
+Q 678 3949 467 3430 
+Q 256 2912 256 2240 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#Jost-Regular-7f"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 136.556971 199.78816 
+L 136.556971 50.10016 
+" clip-path="url(#p1c88dc0dd2)" style="fill: none; stroke: #d5dade; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4"/>
+     <g id="text_2">
+      <!-- 25 -->
+      <g style="fill: #101418" transform="translate(130.891346 213.98816) scale(0.1 -0.1)">
+       <defs>
+        <path id="Jost-Regular-81" d="M 128 0 
+L 3290 0 
+L 3290 512 
+L 1248 512 
+L 2675 1965 
+Q 2938 2234 3104 2573 
+Q 3270 2912 3270 3258 
+Q 3270 3462 3187 3686 
+Q 3104 3910 2931 4105 
+Q 2758 4301 2489 4425 
+Q 2221 4550 1850 4550 
+Q 1389 4550 1059 4348 
+Q 730 4147 557 3785 
+Q 384 3424 384 2944 
+L 928 2944 
+Q 928 3283 1037 3529 
+Q 1146 3776 1354 3907 
+Q 1562 4038 1850 4038 
+Q 2054 4038 2214 3968 
+Q 2374 3898 2486 3782 
+Q 2598 3667 2656 3526 
+Q 2714 3386 2714 3238 
+Q 2714 3059 2659 2896 
+Q 2605 2733 2499 2576 
+Q 2394 2419 2246 2259 
+L 128 0 
+z
+" transform="scale(0.015625)"/>
+        <path id="Jost-Regular-84" d="M 3354 1472 
+Q 3354 1920 3181 2259 
+Q 3008 2598 2704 2790 
+Q 2400 2982 2016 2982 
+Q 1850 2982 1680 2940 
+Q 1510 2899 1350 2816 
+L 1651 4000 
+L 3341 4000 
+L 3341 4480 
+L 1229 4480 
+L 640 2093 
+Q 870 2253 1046 2339 
+Q 1222 2426 1398 2461 
+Q 1574 2496 1786 2496 
+Q 2074 2496 2301 2368 
+Q 2528 2240 2659 2009 
+Q 2790 1779 2790 1472 
+Q 2790 1165 2672 934 
+Q 2554 704 2330 576 
+Q 2106 448 1786 448 
+Q 1542 448 1318 553 
+Q 1094 659 924 828 
+Q 755 998 653 1190 
+L 192 877 
+Q 339 621 553 406 
+Q 768 192 1072 64 
+Q 1376 -64 1786 -64 
+Q 2112 -64 2393 32 
+Q 2675 128 2892 320 
+Q 3110 512 3232 800 
+Q 3354 1088 3354 1472 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#Jost-Regular-81"/>
+       <use xlink:href="#Jost-Regular-84" transform="translate(56.90625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 225.085817 199.78816 
+L 225.085817 50.10016 
+" clip-path="url(#p1c88dc0dd2)" style="fill: none; stroke: #d5dade; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6"/>
+     <g id="text_3">
+      <!-- 50 -->
+      <g style="fill: #101418" transform="translate(219.265505 213.98816) scale(0.1 -0.1)">
+       <use xlink:href="#Jost-Regular-84"/>
+       <use xlink:href="#Jost-Regular-7f" transform="translate(56.40625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 313.614663 199.78816 
+L 313.614663 50.10016 
+" clip-path="url(#p1c88dc0dd2)" style="fill: none; stroke: #d5dade; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8"/>
+     <g id="text_4">
+      <!-- 75 -->
+      <g style="fill: #101418" transform="translate(308.169351 213.98816) scale(0.1 -0.1)">
+       <defs>
+        <path id="Jost-Regular-86" d="M 192 3968 
+L 2515 3968 
+L 614 0 
+L 1184 0 
+L 3328 4480 
+L 192 4480 
+L 192 3968 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#Jost-Regular-86"/>
+       <use xlink:href="#Jost-Regular-84" transform="translate(52.5 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <path d="M 402.14351 199.78816 
+L 402.14351 50.10016 
+" clip-path="url(#p1c88dc0dd2)" style="fill: none; stroke: #d5dade; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10"/>
+     <g id="text_5">
+      <!-- 100 -->
+      <g style="fill: #101418" transform="translate(393.89351 213.98816) scale(0.1 -0.1)">
+       <defs>
+        <path id="Jost-Regular-80" d="M 512 3597 
+L 1504 3891 
+L 1504 0 
+L 2048 0 
+L 2048 4544 
+L 512 4160 
+L 512 3597 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#Jost-Regular-80"/>
+       <use xlink:href="#Jost-Regular-7f" transform="translate(45 0)"/>
+       <use xlink:href="#Jost-Regular-7f" transform="translate(105 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="text_6">
+     <!-- Noise tolerance, % of a set made for that eye -->
+     <g transform="translate(137.1775 232.43816) scale(0.1 -0.1)">
+      <defs>
+       <path id="Jost-Regular-1f" d="M 3904 4480 
+L 3904 1146 
+L 512 4704 
+L 512 0 
+L 1056 0 
+L 1056 3334 
+L 4448 -224 
+L 4448 4480 
+L 3904 4480 
+z
+" transform="scale(0.015625)"/>
+       <path id="Jost-Regular-5a" d="M 224 1472 
+Q 224 1030 425 681 
+Q 627 333 972 134 
+Q 1318 -64 1747 -64 
+Q 2182 -64 2524 134 
+Q 2867 333 3068 681 
+Q 3270 1030 3270 1472 
+Q 3270 1920 3068 2265 
+Q 2867 2611 2524 2809 
+Q 2182 3008 1747 3008 
+Q 1318 3008 972 2809 
+Q 627 2611 425 2265 
+Q 224 1920 224 1472 
+z
+M 742 1472 
+Q 742 1779 873 2019 
+Q 1005 2259 1232 2393 
+Q 1459 2528 1747 2528 
+Q 2035 2528 2262 2393 
+Q 2490 2259 2621 2019 
+Q 2752 1779 2752 1472 
+Q 2752 1165 2621 928 
+Q 2490 691 2262 553 
+Q 2035 416 1747 416 
+Q 1459 416 1232 553 
+Q 1005 691 873 928 
+Q 742 1165 742 1472 
+z
+" transform="scale(0.015625)"/>
+       <path id="Jost-Regular-4f" d="M 480 4160 
+Q 480 4019 585 3913 
+Q 691 3808 832 3808 
+Q 979 3808 1081 3913 
+Q 1184 4019 1184 4160 
+Q 1184 4307 1081 4409 
+Q 979 4512 832 4512 
+Q 691 4512 585 4409 
+Q 480 4307 480 4160 
+z
+M 576 2944 
+L 576 0 
+L 1088 0 
+L 1088 2944 
+L 576 2944 
+z
+" transform="scale(0.015625)"/>
+       <path id="Jost-Regular-63" d="M 602 902 
+L 198 653 
+Q 282 480 445 313 
+Q 608 147 845 41 
+Q 1082 -64 1376 -64 
+Q 1830 -64 2108 192 
+Q 2387 448 2387 832 
+Q 2387 1094 2262 1260 
+Q 2138 1427 1926 1545 
+Q 1715 1664 1459 1766 
+Q 1306 1830 1165 1900 
+Q 1024 1971 934 2060 
+Q 845 2150 845 2266 
+Q 845 2413 960 2483 
+Q 1075 2554 1235 2554 
+Q 1466 2554 1648 2445 
+Q 1830 2336 1952 2170 
+L 2362 2432 
+Q 2272 2598 2112 2726 
+Q 1952 2854 1744 2931 
+Q 1536 3008 1299 3008 
+Q 1062 3008 841 2925 
+Q 621 2842 483 2669 
+Q 346 2496 346 2234 
+Q 346 1978 477 1808 
+Q 608 1638 803 1532 
+Q 998 1427 1190 1350 
+Q 1363 1286 1516 1212 
+Q 1670 1139 1769 1033 
+Q 1869 928 1869 774 
+Q 1869 602 1744 502 
+Q 1619 403 1402 403 
+Q 1222 403 1072 470 
+Q 922 538 806 653 
+Q 691 768 602 902 
+z
+" transform="scale(0.015625)"/>
+       <path id="Jost-Regular-47" d="M 1619 -64 
+Q 2093 -64 2441 125 
+Q 2790 314 3021 685 
+L 2605 947 
+Q 2445 678 2214 547 
+Q 1984 416 1683 416 
+Q 1382 416 1171 544 
+Q 960 672 851 915 
+Q 742 1158 742 1504 
+Q 749 1843 861 2076 
+Q 973 2310 1181 2435 
+Q 1389 2560 1683 2560 
+Q 1933 2560 2118 2451 
+Q 2304 2342 2409 2150 
+Q 2515 1958 2515 1696 
+Q 2515 1651 2496 1584 
+Q 2477 1517 2458 1485 
+L 2662 1779 
+L 550 1779 
+L 550 1344 
+L 3066 1344 
+Q 3066 1357 3069 1405 
+Q 3072 1453 3072 1498 
+Q 3072 1965 2905 2304 
+Q 2739 2643 2428 2825 
+Q 2118 3008 1683 3008 
+Q 1248 3008 918 2816 
+Q 589 2624 406 2278 
+Q 224 1933 224 1472 
+Q 224 1018 400 672 
+Q 576 326 893 131 
+Q 1210 -64 1619 -64 
+z
+" transform="scale(0.015625)"/>
+       <path id="Jost-Regular-1" transform="scale(0.015625)"/>
+       <path id="Jost-Regular-64" d="M 32 2944 
+L 32 2464 
+L 1504 2464 
+L 1504 2944 
+L 32 2944 
+z
+M 512 3968 
+L 512 0 
+L 1024 0 
+L 1024 3968 
+L 512 3968 
+z
+" transform="scale(0.015625)"/>
+       <path id="Jost-Regular-56" d="M 480 4992 
+L 480 0 
+L 992 0 
+L 992 4992 
+L 480 4992 
+z
+" transform="scale(0.015625)"/>
+       <path id="Jost-Regular-62" d="M 992 2944 
+L 480 2944 
+L 480 0 
+L 992 0 
+L 992 2944 
+z
+M 1882 2381 
+L 2163 2803 
+Q 2048 2925 1910 2966 
+Q 1773 3008 1613 3008 
+Q 1408 3008 1209 2848 
+Q 1011 2688 886 2416 
+Q 762 2144 762 1792 
+L 992 1792 
+Q 992 2003 1033 2169 
+Q 1075 2336 1184 2432 
+Q 1293 2528 1485 2528 
+Q 1613 2528 1696 2493 
+Q 1779 2458 1882 2381 
+z
+" transform="scale(0.015625)"/>
+       <path id="Jost-Regular-3c" d="M 710 909 
+Q 710 1069 787 1184 
+Q 864 1299 1021 1363 
+Q 1178 1427 1427 1427 
+Q 1696 1427 1933 1360 
+Q 2170 1293 2394 1139 
+L 2394 1440 
+Q 2349 1498 2221 1590 
+Q 2093 1683 1878 1756 
+Q 1664 1830 1344 1830 
+Q 800 1830 496 1571 
+Q 192 1312 192 883 
+Q 192 582 333 371 
+Q 474 160 707 48 
+Q 941 -64 1210 -64 
+Q 1453 -64 1699 25 
+Q 1946 115 2115 300 
+Q 2285 486 2285 768 
+L 2182 1152 
+Q 2182 922 2070 746 
+Q 1958 570 1769 474 
+Q 1581 378 1344 378 
+Q 1158 378 1014 438 
+Q 870 499 790 620 
+Q 710 742 710 909 
+z
+M 634 2266 
+Q 704 2317 825 2387 
+Q 947 2458 1123 2509 
+Q 1299 2560 1517 2560 
+Q 1651 2560 1772 2534 
+Q 1894 2509 1987 2451 
+Q 2080 2394 2131 2294 
+Q 2182 2195 2182 2042 
+L 2182 0 
+L 2694 0 
+L 2694 2112 
+Q 2694 2400 2550 2598 
+Q 2406 2797 2147 2902 
+Q 1888 3008 1542 3008 
+Q 1133 3008 841 2886 
+Q 550 2765 384 2643 
+L 634 2266 
+z
+" transform="scale(0.015625)"/>
+       <path id="Jost-Regular-58" d="M 2368 1792 
+L 2368 0 
+L 2880 0 
+L 2880 1856 
+Q 2880 2387 2608 2697 
+Q 2336 3008 1869 3008 
+Q 1581 3008 1360 2880 
+Q 1139 2752 992 2483 
+L 992 2944 
+L 480 2944 
+L 480 0 
+L 992 0 
+L 992 1792 
+Q 992 2010 1085 2176 
+Q 1178 2342 1347 2435 
+Q 1517 2528 1741 2528 
+Q 2048 2528 2208 2342 
+Q 2368 2157 2368 1792 
+z
+" transform="scale(0.015625)"/>
+       <path id="Jost-Regular-44" d="M 710 1472 
+Q 710 1779 841 2019 
+Q 973 2259 1200 2393 
+Q 1427 2528 1715 2528 
+Q 1952 2528 2160 2454 
+Q 2368 2381 2521 2259 
+Q 2675 2138 2739 1990 
+L 2739 2630 
+Q 2586 2810 2301 2909 
+Q 2016 3008 1715 3008 
+Q 1286 3008 940 2809 
+Q 595 2611 393 2265 
+Q 192 1920 192 1472 
+Q 192 1030 393 681 
+Q 595 333 940 134 
+Q 1286 -64 1715 -64 
+Q 2016 -64 2301 35 
+Q 2586 134 2739 314 
+L 2739 954 
+Q 2675 813 2521 688 
+Q 2368 563 2160 489 
+Q 1952 416 1715 416 
+Q 1427 416 1200 553 
+Q 973 691 841 928 
+Q 710 1165 710 1472 
+z
+" transform="scale(0.015625)"/>
+       <path id="Jost-Regular-b3" d="M 947 704 
+L 384 -954 
+L 755 -1088 
+L 1459 512 
+L 947 704 
+z
+" transform="scale(0.015625)"/>
+       <path id="Jost-Regular-a4" d="M 224 3520 
+Q 224 3238 349 3004 
+Q 474 2771 704 2633 
+Q 934 2496 1235 2496 
+Q 1542 2496 1769 2633 
+Q 1997 2771 2121 3004 
+Q 2246 3238 2246 3520 
+Q 2246 3808 2121 4038 
+Q 1997 4269 1769 4406 
+Q 1542 4544 1235 4544 
+Q 934 4544 704 4406 
+Q 474 4269 349 4038 
+Q 224 3808 224 3520 
+z
+M 678 3520 
+Q 678 3686 745 3824 
+Q 813 3962 937 4045 
+Q 1062 4128 1235 4128 
+Q 1414 4128 1536 4045 
+Q 1658 3962 1725 3824 
+Q 1792 3686 1792 3520 
+Q 1792 3360 1725 3219 
+Q 1658 3078 1536 2995 
+Q 1414 2912 1235 2912 
+Q 1062 2912 937 2995 
+Q 813 3078 745 3219 
+Q 678 3360 678 3520 
+z
+M 2560 960 
+Q 2560 678 2685 444 
+Q 2810 211 3040 73 
+Q 3270 -64 3571 -64 
+Q 3878 -64 4105 73 
+Q 4333 211 4457 444 
+Q 4582 678 4582 960 
+Q 4582 1248 4457 1478 
+Q 4333 1709 4105 1846 
+Q 3878 1984 3571 1984 
+Q 3270 1984 3040 1846 
+Q 2810 1709 2685 1478 
+Q 2560 1248 2560 960 
+z
+M 3014 960 
+Q 3014 1126 3081 1264 
+Q 3149 1402 3273 1485 
+Q 3398 1568 3571 1568 
+Q 3750 1568 3872 1485 
+Q 3994 1402 4061 1264 
+Q 4128 1126 4128 960 
+Q 4128 800 4061 659 
+Q 3994 518 3872 435 
+Q 3750 352 3571 352 
+Q 3398 352 3273 435 
+Q 3149 518 3081 659 
+Q 3014 800 3014 960 
+z
+M 3603 4480 
+L 723 0 
+L 1203 0 
+L 4083 4480 
+L 3603 4480 
+z
+" transform="scale(0.015625)"/>
+       <path id="Jost-Regular-4c" d="M 256 2944 
+L 256 2464 
+L 1728 2464 
+L 1728 2944 
+L 256 2944 
+z
+M 1677 4378 
+L 1958 4800 
+Q 1914 4864 1834 4921 
+Q 1754 4979 1645 5017 
+Q 1536 5056 1395 5056 
+Q 1126 5056 937 4944 
+Q 749 4832 646 4608 
+Q 544 4384 544 4032 
+L 544 0 
+L 1056 0 
+L 1056 3968 
+Q 1056 4179 1094 4307 
+Q 1133 4435 1200 4489 
+Q 1267 4544 1363 4544 
+Q 1440 4544 1526 4515 
+Q 1613 4486 1677 4378 
+z
+" transform="scale(0.015625)"/>
+       <path id="Jost-Regular-57" d="M 4512 1856 
+Q 4512 2221 4400 2480 
+Q 4288 2739 4077 2873 
+Q 3866 3008 3565 3008 
+Q 3270 3008 3040 2870 
+Q 2810 2733 2656 2458 
+Q 2554 2720 2333 2864 
+Q 2112 3008 1805 3008 
+Q 1530 3008 1328 2886 
+Q 1126 2765 992 2515 
+L 992 2944 
+L 480 2944 
+L 480 0 
+L 992 0 
+L 992 1792 
+Q 992 2022 1075 2188 
+Q 1158 2355 1312 2441 
+Q 1466 2528 1677 2528 
+Q 1965 2528 2102 2349 
+Q 2240 2170 2240 1792 
+L 2240 0 
+L 2752 0 
+L 2752 1792 
+Q 2752 2022 2835 2188 
+Q 2918 2355 3072 2441 
+Q 3226 2528 3437 2528 
+Q 3725 2528 3862 2349 
+Q 4000 2170 4000 1792 
+L 4000 0 
+L 4512 0 
+L 4512 1856 
+z
+" transform="scale(0.015625)"/>
+       <path id="Jost-Regular-46" d="M 2688 4992 
+L 2688 0 
+L 3200 0 
+L 3200 4992 
+L 2688 4992 
+z
+M 224 1472 
+Q 224 998 422 652 
+Q 621 307 953 121 
+Q 1286 -64 1683 -64 
+Q 2054 -64 2329 121 
+Q 2605 307 2761 652 
+Q 2918 998 2918 1472 
+Q 2918 1952 2761 2294 
+Q 2605 2637 2329 2822 
+Q 2054 3008 1683 3008 
+Q 1286 3008 953 2822 
+Q 621 2637 422 2294 
+Q 224 1952 224 1472 
+z
+M 742 1472 
+Q 742 1811 880 2048 
+Q 1018 2285 1248 2406 
+Q 1478 2528 1747 2528 
+Q 1971 2528 2188 2406 
+Q 2406 2285 2547 2048 
+Q 2688 1811 2688 1472 
+Q 2688 1133 2547 896 
+Q 2406 659 2188 537 
+Q 1971 416 1747 416 
+Q 1478 416 1248 537 
+Q 1018 659 880 896 
+Q 742 1133 742 1472 
+z
+" transform="scale(0.015625)"/>
+       <path id="Jost-Regular-4e" d="M 992 4992 
+L 480 4992 
+L 480 0 
+L 992 0 
+L 992 4992 
+z
+M 2368 1792 
+L 2368 0 
+L 2880 0 
+L 2880 1856 
+Q 2880 2240 2755 2496 
+Q 2630 2752 2403 2880 
+Q 2176 3008 1869 3008 
+Q 1562 3008 1328 2848 
+Q 1094 2688 960 2416 
+Q 826 2144 826 1792 
+L 992 1792 
+Q 992 2003 1085 2169 
+Q 1178 2336 1347 2432 
+Q 1517 2528 1741 2528 
+Q 2054 2528 2211 2342 
+Q 2368 2157 2368 1792 
+z
+" transform="scale(0.015625)"/>
+       <path id="Jost-Regular-6d" d="M 2816 2944 
+L 2240 2944 
+L 1331 666 
+L 1542 640 
+L 608 2944 
+L 0 2944 
+L 1126 416 
+L 320 -1408 
+L 896 -1408 
+L 2816 2944 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#Jost-Regular-1f"/>
+      <use xlink:href="#Jost-Regular-5a" transform="translate(77.5 0)"/>
+      <use xlink:href="#Jost-Regular-4f" transform="translate(132.09375 0)"/>
+      <use xlink:href="#Jost-Regular-63" transform="translate(158.09375 0)"/>
+      <use xlink:href="#Jost-Regular-47" transform="translate(198.390625 0)"/>
+      <use xlink:href="#Jost-Regular-1" transform="translate(249.890625 0)"/>
+      <use xlink:href="#Jost-Regular-64" transform="translate(279.890625 0)"/>
+      <use xlink:href="#Jost-Regular-5a" transform="translate(303.890625 0)"/>
+      <use xlink:href="#Jost-Regular-56" transform="translate(358.484375 0)"/>
+      <use xlink:href="#Jost-Regular-47" transform="translate(381.484375 0)"/>
+      <use xlink:href="#Jost-Regular-62" transform="translate(432.984375 0)"/>
+      <use xlink:href="#Jost-Regular-3c" transform="translate(467.28125 0)"/>
+      <use xlink:href="#Jost-Regular-58" transform="translate(515.375 0)"/>
+      <use xlink:href="#Jost-Regular-44" transform="translate(567.875 0)"/>
+      <use xlink:href="#Jost-Regular-47" transform="translate(615.671875 0)"/>
+      <use xlink:href="#Jost-Regular-b3" transform="translate(662.171875 0)"/>
+      <use xlink:href="#Jost-Regular-1" transform="translate(692.96875 0)"/>
+      <use xlink:href="#Jost-Regular-a4" transform="translate(722.96875 0)"/>
+      <use xlink:href="#Jost-Regular-1" transform="translate(798.0625 0)"/>
+      <use xlink:href="#Jost-Regular-5a" transform="translate(828.0625 0)"/>
+      <use xlink:href="#Jost-Regular-4c" transform="translate(882.65625 0)"/>
+      <use xlink:href="#Jost-Regular-1" transform="translate(911.25 0)"/>
+      <use xlink:href="#Jost-Regular-3c" transform="translate(941.25 0)"/>
+      <use xlink:href="#Jost-Regular-1" transform="translate(989.34375 0)"/>
+      <use xlink:href="#Jost-Regular-63" transform="translate(1019.34375 0)"/>
+      <use xlink:href="#Jost-Regular-47" transform="translate(1059.640625 0)"/>
+      <use xlink:href="#Jost-Regular-64" transform="translate(1111.140625 0)"/>
+      <use xlink:href="#Jost-Regular-1" transform="translate(1135.140625 0)"/>
+      <use xlink:href="#Jost-Regular-57" transform="translate(1165.140625 0)"/>
+      <use xlink:href="#Jost-Regular-3c" transform="translate(1243.140625 0)"/>
+      <use xlink:href="#Jost-Regular-46" transform="translate(1291.234375 0)"/>
+      <use xlink:href="#Jost-Regular-47" transform="translate(1348.234375 0)"/>
+      <use xlink:href="#Jost-Regular-1" transform="translate(1399.734375 0)"/>
+      <use xlink:href="#Jost-Regular-4c" transform="translate(1429.734375 0)"/>
+      <use xlink:href="#Jost-Regular-5a" transform="translate(1458.328125 0)"/>
+      <use xlink:href="#Jost-Regular-62" transform="translate(1512.921875 0)"/>
+      <use xlink:href="#Jost-Regular-1" transform="translate(1547.21875 0)"/>
+      <use xlink:href="#Jost-Regular-64" transform="translate(1577.21875 0)"/>
+      <use xlink:href="#Jost-Regular-4e" transform="translate(1601.21875 0)"/>
+      <use xlink:href="#Jost-Regular-3c" transform="translate(1653.71875 0)"/>
+      <use xlink:href="#Jost-Regular-64" transform="translate(1701.8125 0)"/>
+      <use xlink:href="#Jost-Regular-1" transform="translate(1725.8125 0)"/>
+      <use xlink:href="#Jost-Regular-47" transform="translate(1755.8125 0)"/>
+      <use xlink:href="#Jost-Regular-6d" transform="translate(1805.8125 0)"/>
+      <use xlink:href="#Jost-Regular-47" transform="translate(1848.3125 0)"/>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_11"/>
+     <g id="text_7">
+      <!-- Person 1 -->
+      <g style="fill: #101418" transform="translate(8.529688 83.29909) scale(0.1 -0.1)">
+       <defs>
+        <path id="Jost-Regular-27" d="M 512 4480 
+L 512 0 
+L 1056 0 
+L 1056 4480 
+L 512 4480 
+z
+M 813 3968 
+L 1728 3968 
+Q 2163 3968 2435 3760 
+Q 2707 3552 2707 3136 
+Q 2707 2726 2435 2515 
+Q 2163 2304 1728 2304 
+L 813 2304 
+L 813 1792 
+L 1728 1792 
+Q 2163 1792 2505 1955 
+Q 2848 2118 3049 2422 
+Q 3251 2726 3251 3136 
+Q 3251 3552 3049 3853 
+Q 2848 4154 2505 4317 
+Q 2163 4480 1728 4480 
+L 813 4480 
+L 813 3968 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#Jost-Regular-27"/>
+       <use xlink:href="#Jost-Regular-47" transform="translate(51.796875 0)"/>
+       <use xlink:href="#Jost-Regular-62" transform="translate(103.296875 0)"/>
+       <use xlink:href="#Jost-Regular-63" transform="translate(137.59375 0)"/>
+       <use xlink:href="#Jost-Regular-5a" transform="translate(177.890625 0)"/>
+       <use xlink:href="#Jost-Regular-58" transform="translate(232.484375 0)"/>
+       <use xlink:href="#Jost-Regular-1" transform="translate(284.984375 0)"/>
+       <use xlink:href="#Jost-Regular-80" transform="translate(314.984375 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_12"/>
+     <g id="text_8">
+      <!-- Person 2 -->
+      <g style="fill: #101418" transform="translate(7.339063 118.110253) scale(0.1 -0.1)">
+       <use xlink:href="#Jost-Regular-27"/>
+       <use xlink:href="#Jost-Regular-47" transform="translate(51.796875 0)"/>
+       <use xlink:href="#Jost-Regular-62" transform="translate(103.296875 0)"/>
+       <use xlink:href="#Jost-Regular-63" transform="translate(137.59375 0)"/>
+       <use xlink:href="#Jost-Regular-5a" transform="translate(177.890625 0)"/>
+       <use xlink:href="#Jost-Regular-58" transform="translate(232.484375 0)"/>
+       <use xlink:href="#Jost-Regular-1" transform="translate(284.984375 0)"/>
+       <use xlink:href="#Jost-Regular-81" transform="translate(314.984375 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_13"/>
+     <g id="text_9">
+      <!-- Person 3 -->
+      <g style="fill: #101418" transform="translate(7.570312 152.921416) scale(0.1 -0.1)">
+       <defs>
+        <path id="Jost-Regular-82" d="M 1619 2208 
+Q 2054 2208 2380 2361 
+Q 2707 2515 2892 2777 
+Q 3078 3040 3078 3354 
+Q 3078 3674 2928 3942 
+Q 2778 4211 2499 4377 
+Q 2221 4544 1837 4544 
+Q 1472 4544 1187 4393 
+Q 902 4243 739 3980 
+Q 576 3718 576 3366 
+L 1094 3366 
+Q 1094 3661 1312 3856 
+Q 1530 4051 1843 4051 
+Q 2067 4051 2217 3961 
+Q 2368 3872 2445 3709 
+Q 2522 3546 2522 3334 
+Q 2522 3174 2461 3033 
+Q 2400 2893 2285 2787 
+Q 2170 2682 2003 2621 
+Q 1837 2560 1619 2560 
+L 1619 2208 
+z
+M 1811 -64 
+Q 2214 -64 2528 89 
+Q 2842 243 3024 524 
+Q 3206 806 3206 1184 
+Q 3206 1517 3081 1753 
+Q 2957 1990 2736 2140 
+Q 2515 2291 2230 2361 
+Q 1946 2432 1619 2432 
+L 1619 2080 
+Q 1837 2080 2022 2029 
+Q 2208 1978 2349 1872 
+Q 2490 1766 2570 1609 
+Q 2650 1453 2650 1248 
+Q 2650 1005 2547 825 
+Q 2445 646 2256 547 
+Q 2067 448 1811 448 
+Q 1555 448 1356 544 
+Q 1158 640 1046 806 
+Q 934 973 934 1184 
+L 384 1184 
+Q 384 922 486 694 
+Q 589 467 774 297 
+Q 960 128 1222 32 
+Q 1485 -64 1811 -64 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#Jost-Regular-27"/>
+       <use xlink:href="#Jost-Regular-47" transform="translate(51.796875 0)"/>
+       <use xlink:href="#Jost-Regular-62" transform="translate(103.296875 0)"/>
+       <use xlink:href="#Jost-Regular-63" transform="translate(137.59375 0)"/>
+       <use xlink:href="#Jost-Regular-5a" transform="translate(177.890625 0)"/>
+       <use xlink:href="#Jost-Regular-58" transform="translate(232.484375 0)"/>
+       <use xlink:href="#Jost-Regular-1" transform="translate(284.984375 0)"/>
+       <use xlink:href="#Jost-Regular-82" transform="translate(314.984375 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_14"/>
+     <g id="text_10">
+      <!-- Person 4 -->
+      <g style="fill: #101418" transform="translate(7.2 187.732579) scale(0.1 -0.1)">
+       <defs>
+        <path id="Jost-Regular-83" d="M 128 896 
+L 3539 896 
+L 3539 1376 
+L 2624 1376 
+L 2515 1376 
+L 1024 1376 
+L 2291 3270 
+L 2291 1197 
+L 2291 1126 
+L 2291 0 
+L 2835 0 
+L 2835 4480 
+L 2611 4480 
+L 128 896 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#Jost-Regular-27"/>
+       <use xlink:href="#Jost-Regular-47" transform="translate(51.796875 0)"/>
+       <use xlink:href="#Jost-Regular-62" transform="translate(103.296875 0)"/>
+       <use xlink:href="#Jost-Regular-63" transform="translate(137.59375 0)"/>
+       <use xlink:href="#Jost-Regular-5a" transform="translate(177.890625 0)"/>
+       <use xlink:href="#Jost-Regular-58" transform="translate(232.484375 0)"/>
+       <use xlink:href="#Jost-Regular-1" transform="translate(284.984375 0)"/>
+       <use xlink:href="#Jost-Regular-83" transform="translate(314.984375 0)"/>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g id="line2d_15">
+    <path d="M 366.731971 199.78816 
+L 366.731971 50.10016 
+" clip-path="url(#p1c88dc0dd2)" style="fill: none; stroke: #c4161c; stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_16">
+    <defs>
+     <path id="m25c43855d2" d="M -3.5 3.5 
+L 3.5 3.5 
+L 3.5 -3.5 
+L -3.5 -3.5 
+z
+" style="stroke: #101418; stroke-width: 1.8; stroke-linejoin: miter"/>
+    </defs>
+    <g clip-path="url(#p1c88dc0dd2)">
+     <use xlink:href="#m25c43855d2" x="209.273216" y="77.94909" style="fill: #ffffff; stroke: #101418; stroke-width: 1.8; stroke-linejoin: miter"/>
+     <use xlink:href="#m25c43855d2" x="187.774102" y="112.760253" style="fill: #ffffff; stroke: #101418; stroke-width: 1.8; stroke-linejoin: miter"/>
+     <use xlink:href="#m25c43855d2" x="141.850765" y="147.571416" style="fill: #ffffff; stroke: #101418; stroke-width: 1.8; stroke-linejoin: miter"/>
+     <use xlink:href="#m25c43855d2" x="204.157586" y="182.382579" style="fill: #ffffff; stroke: #101418; stroke-width: 1.8; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="line2d_17">
+    <defs>
+     <path id="mc306bb1052" d="M -4 4 
+L 4 4 
+L 4 -4 
+L -4 -4 
+z
+" style="stroke: #101418; stroke-linejoin: miter"/>
+    </defs>
+    <g clip-path="url(#p1c88dc0dd2)">
+     <use xlink:href="#mc306bb1052" x="207.508152" y="77.94909" style="fill: #101418; stroke: #101418; stroke-linejoin: miter"/>
+     <use xlink:href="#mc306bb1052" x="236.241109" y="112.760253" style="fill: #101418; stroke: #101418; stroke-linejoin: miter"/>
+     <use xlink:href="#mc306bb1052" x="223.763238" y="147.571416" style="fill: #101418; stroke: #101418; stroke-linejoin: miter"/>
+     <use xlink:href="#mc306bb1052" x="207.215375" y="182.382579" style="fill: #101418; stroke: #101418; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="line2d_18">
+    <defs>
+     <path id="m64711c5a18" d="M 0 4 
+C 1.060812 4 2.078319 3.578535 2.828427 2.828427 
+C 3.578535 2.078319 4 1.060812 4 0 
+C 4 -1.060812 3.578535 -2.078319 2.828427 -2.828427 
+C 2.078319 -3.578535 1.060812 -4 0 -4 
+C -1.060812 -4 -2.078319 -3.578535 -2.828427 -2.828427 
+C -3.578535 -2.078319 -4 -1.060812 -4 0 
+C -4 1.060812 -3.578535 2.078319 -2.828427 2.828427 
+C -2.078319 3.578535 -1.060812 4 0 4 
+z
+" style="stroke: #00753f; stroke-width: 2"/>
+    </defs>
+    <g clip-path="url(#p1c88dc0dd2)">
+     <use xlink:href="#m64711c5a18" x="379.439384" y="77.94909" style="fill: #ffffff; stroke: #00753f; stroke-width: 2"/>
+     <use xlink:href="#m64711c5a18" x="373.917437" y="112.760253" style="fill: #ffffff; stroke: #00753f; stroke-width: 2"/>
+     <use xlink:href="#m64711c5a18" x="368.230833" y="147.571416" style="fill: #ffffff; stroke: #00753f; stroke-width: 2"/>
+     <use xlink:href="#m64711c5a18" x="381.353933" y="182.382579" style="fill: #ffffff; stroke: #00753f; stroke-width: 2"/>
+    </g>
+   </g>
+   <g id="line2d_19">
+    <defs>
+     <path id="mcff1f84c68" d="M 0 4.5 
+C 1.193414 4.5 2.338109 4.025852 3.181981 3.181981 
+C 4.025852 2.338109 4.5 1.193414 4.5 0 
+C 4.5 -1.193414 4.025852 -2.338109 3.181981 -3.181981 
+C 2.338109 -4.025852 1.193414 -4.5 0 -4.5 
+C -1.193414 -4.5 -2.338109 -4.025852 -3.181981 -3.181981 
+C -4.025852 -2.338109 -4.5 -1.193414 -4.5 0 
+C -4.5 1.193414 -4.025852 2.338109 -3.181981 3.181981 
+C -2.338109 4.025852 -1.193414 4.5 0 4.5 
+z
+" style="stroke: #00753f"/>
+    </defs>
+    <g clip-path="url(#p1c88dc0dd2)">
+     <use xlink:href="#mcff1f84c68" x="398.400317" y="77.94909" style="fill: #00753f; stroke: #00753f"/>
+     <use xlink:href="#mcff1f84c68" x="390.345836" y="112.760253" style="fill: #00753f; stroke: #00753f"/>
+     <use xlink:href="#mcff1f84c68" x="369.34898" y="147.571416" style="fill: #00753f; stroke: #00753f"/>
+     <use xlink:href="#mcff1f84c68" x="397.244981" y="182.382579" style="fill: #00753f; stroke: #00753f"/>
+    </g>
+   </g>
+   <g id="text_11">
+    <!-- 90% rule -->
+    <g style="fill: #101418" transform="translate(324.79238 59.847286) scale(0.1 -0.1)">
+     <defs>
+      <path id="Jost-Regular-88" d="M 2848 3008 
+Q 2848 2701 2717 2464 
+Q 2586 2227 2358 2089 
+Q 2131 1952 1843 1952 
+Q 1555 1952 1328 2089 
+Q 1101 2227 969 2464 
+Q 838 2701 838 3008 
+Q 838 3315 969 3548 
+Q 1101 3782 1328 3916 
+Q 1555 4051 1843 4051 
+Q 2131 4051 2358 3916 
+Q 2586 3782 2717 3548 
+Q 2848 3315 2848 3008 
+z
+M 1574 0 
+L 3085 2080 
+Q 3213 2259 3289 2496 
+Q 3366 2733 3366 3008 
+Q 3366 3469 3164 3814 
+Q 2963 4160 2620 4352 
+Q 2278 4544 1843 4544 
+Q 1414 4544 1068 4352 
+Q 723 4160 521 3814 
+Q 320 3469 320 3008 
+Q 320 2701 422 2435 
+Q 525 2170 707 1971 
+Q 890 1773 1130 1664 
+Q 1370 1555 1645 1555 
+Q 1862 1555 2032 1606 
+Q 2202 1658 2330 1818 
+L 2291 1850 
+L 890 0 
+L 1574 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="Jost-Regular-65" d="M 992 1152 
+L 992 2944 
+L 480 2944 
+L 480 1088 
+Q 480 563 755 249 
+Q 1030 -64 1491 -64 
+Q 1786 -64 2003 67 
+Q 2221 198 2368 461 
+L 2368 0 
+L 2880 0 
+L 2880 2944 
+L 2368 2944 
+L 2368 1152 
+Q 2368 934 2275 768 
+Q 2182 602 2012 509 
+Q 1843 416 1619 416 
+Q 1312 416 1152 608 
+Q 992 800 992 1152 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#Jost-Regular-88"/>
+     <use xlink:href="#Jost-Regular-7f" transform="translate(57.59375 0)"/>
+     <use xlink:href="#Jost-Regular-a4" transform="translate(117.59375 0)"/>
+     <use xlink:href="#Jost-Regular-1" transform="translate(192.6875 0)"/>
+     <use xlink:href="#Jost-Regular-62" transform="translate(222.6875 0)"/>
+     <use xlink:href="#Jost-Regular-65" transform="translate(256.984375 0)"/>
+     <use xlink:href="#Jost-Regular-56" transform="translate(309.484375 0)"/>
+     <use xlink:href="#Jost-Regular-47" transform="translate(332.484375 0)"/>
+    </g>
+   </g>
+   <g id="legend_1">
+    <g id="line2d_20">
+     <g>
+      <use xlink:href="#m25c43855d2" x="85.236938" y="18.4" style="fill: #ffffff; stroke: #101418; stroke-width: 1.8; stroke-linejoin: miter"/>
+     </g>
+    </g>
+    <g id="text_12">
+     <!-- Braille -->
+     <g transform="translate(103.236938 21.9) scale(0.1 -0.1)">
+      <defs>
+       <path id="Jost-Regular-a" d="M 941 2368 
+L 1664 2368 
+Q 2067 2368 2364 2483 
+Q 2662 2598 2828 2822 
+Q 2995 3046 2995 3360 
+Q 2995 3744 2828 3990 
+Q 2662 4237 2364 4358 
+Q 2067 4480 1664 4480 
+L 512 4480 
+L 512 0 
+L 1728 0 
+Q 2163 0 2505 144 
+Q 2848 288 3049 579 
+Q 3251 870 3251 1312 
+Q 3251 1619 3136 1843 
+Q 3021 2067 2813 2211 
+Q 2605 2355 2329 2425 
+Q 2054 2496 1728 2496 
+L 941 2496 
+L 941 2195 
+L 1728 2195 
+Q 1946 2195 2125 2140 
+Q 2304 2086 2435 1977 
+Q 2566 1869 2636 1709 
+Q 2707 1549 2707 1344 
+Q 2707 1069 2582 877 
+Q 2458 685 2237 582 
+Q 2016 480 1728 480 
+L 1056 480 
+L 1056 4000 
+L 1664 4000 
+Q 2003 4000 2227 3824 
+Q 2451 3648 2451 3328 
+Q 2451 3117 2348 2969 
+Q 2246 2822 2067 2745 
+Q 1888 2669 1664 2669 
+L 941 2669 
+L 941 2368 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#Jost-Regular-a"/>
+      <use xlink:href="#Jost-Regular-62" transform="translate(55.796875 0)"/>
+      <use xlink:href="#Jost-Regular-3c" transform="translate(90.09375 0)"/>
+      <use xlink:href="#Jost-Regular-4f" transform="translate(138.1875 0)"/>
+      <use xlink:href="#Jost-Regular-56" transform="translate(164.1875 0)"/>
+      <use xlink:href="#Jost-Regular-56" transform="translate(187.1875 0)"/>
+      <use xlink:href="#Jost-Regular-47" transform="translate(210.1875 0)"/>
+     </g>
+    </g>
+    <g id="line2d_21">
+     <g>
+      <use xlink:href="#mc306bb1052" x="85.236938" y="37.85" style="fill: #101418; stroke: #101418; stroke-linejoin: miter"/>
+     </g>
+    </g>
+    <g id="text_13">
+     <!-- Normal letters -->
+     <g transform="translate(103.236938 41.35) scale(0.1 -0.1)">
+      <use xlink:href="#Jost-Regular-1f"/>
+      <use xlink:href="#Jost-Regular-5a" transform="translate(77.5 0)"/>
+      <use xlink:href="#Jost-Regular-62" transform="translate(132.09375 0)"/>
+      <use xlink:href="#Jost-Regular-57" transform="translate(166.390625 0)"/>
+      <use xlink:href="#Jost-Regular-3c" transform="translate(244.390625 0)"/>
+      <use xlink:href="#Jost-Regular-56" transform="translate(292.484375 0)"/>
+      <use xlink:href="#Jost-Regular-1" transform="translate(315.484375 0)"/>
+      <use xlink:href="#Jost-Regular-56" transform="translate(345.484375 0)"/>
+      <use xlink:href="#Jost-Regular-47" transform="translate(368.484375 0)"/>
+      <use xlink:href="#Jost-Regular-64" transform="translate(419.984375 0)"/>
+      <use xlink:href="#Jost-Regular-64" transform="translate(443.984375 0)"/>
+      <use xlink:href="#Jost-Regular-47" transform="translate(467.984375 0)"/>
+      <use xlink:href="#Jost-Regular-62" transform="translate(519.484375 0)"/>
+      <use xlink:href="#Jost-Regular-63" transform="translate(553.78125 0)"/>
+     </g>
+    </g>
+    <g id="line2d_22">
+     <g>
+      <use xlink:href="#m64711c5a18" x="192.64475" y="18.4" style="fill: #ffffff; stroke: #00753f; stroke-width: 2"/>
+     </g>
+    </g>
+    <g id="text_14">
+     <!-- One other person's set, average -->
+     <g transform="translate(210.64475 21.9) scale(0.1 -0.1)">
+      <defs>
+       <path id="Jost-Regular-21" d="M 832 2240 
+Q 832 2746 1053 3142 
+Q 1274 3539 1658 3769 
+Q 2042 4000 2528 4000 
+Q 3021 4000 3401 3769 
+Q 3782 3539 4003 3142 
+Q 4224 2746 4224 2240 
+Q 4224 1734 4003 1337 
+Q 3782 941 3401 710 
+Q 3021 480 2528 480 
+Q 2042 480 1658 710 
+Q 1274 941 1053 1337 
+Q 832 1734 832 2240 
+z
+M 256 2240 
+Q 256 1754 425 1331 
+Q 595 909 902 598 
+Q 1210 288 1626 112 
+Q 2042 -64 2528 -64 
+Q 3021 -64 3433 112 
+Q 3846 288 4153 598 
+Q 4461 909 4630 1331 
+Q 4800 1754 4800 2240 
+Q 4800 2733 4630 3152 
+Q 4461 3571 4153 3881 
+Q 3846 4192 3433 4368 
+Q 3021 4544 2528 4544 
+Q 2042 4544 1626 4368 
+Q 1210 4192 902 3881 
+Q 595 3571 425 3152 
+Q 256 2733 256 2240 
+z
+" transform="scale(0.015625)"/>
+       <path id="Jost-Regular-60" d="M 960 -1408 
+L 960 2944 
+L 448 2944 
+L 448 -1408 
+L 960 -1408 
+z
+M 3424 1472 
+Q 3424 1952 3225 2294 
+Q 3027 2637 2697 2822 
+Q 2368 3008 1965 3008 
+Q 1600 3008 1321 2822 
+Q 1043 2637 886 2294 
+Q 730 1952 730 1472 
+Q 730 998 886 652 
+Q 1043 307 1321 121 
+Q 1600 -64 1965 -64 
+Q 2368 -64 2697 121 
+Q 3027 307 3225 652 
+Q 3424 998 3424 1472 
+z
+M 2906 1472 
+Q 2906 1133 2768 896 
+Q 2630 659 2403 537 
+Q 2176 416 1901 416 
+Q 1677 416 1459 537 
+Q 1242 659 1101 896 
+Q 960 1133 960 1472 
+Q 960 1811 1101 2048 
+Q 1242 2285 1459 2406 
+Q 1677 2528 1901 2528 
+Q 2176 2528 2403 2406 
+Q 2630 2285 2768 2048 
+Q 2906 1811 2906 1472 
+z
+" transform="scale(0.015625)"/>
+       <path id="Jost-Regular-a5" d="M 832 4480 
+L 512 2560 
+L 864 2560 
+L 1440 4480 
+L 832 4480 
+z
+" transform="scale(0.015625)"/>
+       <path id="Jost-Regular-6a" d="M 0 2944 
+L 1408 -224 
+L 2816 2944 
+L 2240 2944 
+L 1408 864 
+L 576 2944 
+L 0 2944 
+z
+" transform="scale(0.015625)"/>
+       <path id="Jost-Regular-4d" d="M 282 -192 
+Q 282 -570 467 -861 
+Q 653 -1152 982 -1312 
+Q 1312 -1472 1741 -1472 
+Q 2112 -1472 2445 -1299 
+Q 2778 -1126 2989 -784 
+Q 3200 -442 3200 64 
+L 3200 2944 
+L 2688 2944 
+L 2688 64 
+Q 2688 -307 2544 -540 
+Q 2400 -774 2182 -883 
+Q 1965 -992 1741 -992 
+Q 1453 -992 1241 -880 
+Q 1030 -768 915 -585 
+Q 800 -403 800 -192 
+L 282 -192 
+z
+M 224 1472 
+Q 224 998 422 652 
+Q 621 307 953 121 
+Q 1286 -64 1683 -64 
+Q 2054 -64 2329 121 
+Q 2605 307 2761 652 
+Q 2918 998 2918 1472 
+Q 2918 1952 2761 2294 
+Q 2605 2637 2329 2822 
+Q 2054 3008 1683 3008 
+Q 1286 3008 953 2822 
+Q 621 2637 422 2294 
+Q 224 1952 224 1472 
+z
+M 742 1472 
+Q 742 1811 880 2048 
+Q 1018 2285 1248 2406 
+Q 1478 2528 1747 2528 
+Q 1914 2528 2080 2457 
+Q 2246 2387 2384 2252 
+Q 2522 2118 2605 1923 
+Q 2688 1728 2688 1472 
+Q 2688 1133 2547 896 
+Q 2406 659 2188 537 
+Q 1971 416 1747 416 
+Q 1478 416 1248 537 
+Q 1018 659 880 896 
+Q 742 1133 742 1472 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#Jost-Regular-21"/>
+      <use xlink:href="#Jost-Regular-58" transform="translate(79 0)"/>
+      <use xlink:href="#Jost-Regular-47" transform="translate(131.5 0)"/>
+      <use xlink:href="#Jost-Regular-1" transform="translate(183 0)"/>
+      <use xlink:href="#Jost-Regular-5a" transform="translate(213 0)"/>
+      <use xlink:href="#Jost-Regular-64" transform="translate(267.59375 0)"/>
+      <use xlink:href="#Jost-Regular-4e" transform="translate(291.59375 0)"/>
+      <use xlink:href="#Jost-Regular-47" transform="translate(344.09375 0)"/>
+      <use xlink:href="#Jost-Regular-62" transform="translate(395.59375 0)"/>
+      <use xlink:href="#Jost-Regular-1" transform="translate(429.890625 0)"/>
+      <use xlink:href="#Jost-Regular-60" transform="translate(459.890625 0)"/>
+      <use xlink:href="#Jost-Regular-47" transform="translate(516.890625 0)"/>
+      <use xlink:href="#Jost-Regular-62" transform="translate(568.390625 0)"/>
+      <use xlink:href="#Jost-Regular-63" transform="translate(602.6875 0)"/>
+      <use xlink:href="#Jost-Regular-5a" transform="translate(642.984375 0)"/>
+      <use xlink:href="#Jost-Regular-58" transform="translate(697.578125 0)"/>
+      <use xlink:href="#Jost-Regular-a5" transform="translate(747.078125 0)"/>
+      <use xlink:href="#Jost-Regular-63" transform="translate(765.578125 0)"/>
+      <use xlink:href="#Jost-Regular-1" transform="translate(805.875 0)"/>
+      <use xlink:href="#Jost-Regular-63" transform="translate(835.875 0)"/>
+      <use xlink:href="#Jost-Regular-47" transform="translate(876.171875 0)"/>
+      <use xlink:href="#Jost-Regular-64" transform="translate(927.671875 0)"/>
+      <use xlink:href="#Jost-Regular-b3" transform="translate(951.671875 0)"/>
+      <use xlink:href="#Jost-Regular-1" transform="translate(982.46875 0)"/>
+      <use xlink:href="#Jost-Regular-3c" transform="translate(1012.46875 0)"/>
+      <use xlink:href="#Jost-Regular-6a" transform="translate(1060.0625 0)"/>
+      <use xlink:href="#Jost-Regular-47" transform="translate(1102.5625 0)"/>
+      <use xlink:href="#Jost-Regular-62" transform="translate(1154.0625 0)"/>
+      <use xlink:href="#Jost-Regular-3c" transform="translate(1188.359375 0)"/>
+      <use xlink:href="#Jost-Regular-4d" transform="translate(1236.453125 0)"/>
+      <use xlink:href="#Jost-Regular-47" transform="translate(1293.453125 0)"/>
+     </g>
+    </g>
+    <g id="line2d_23">
+     <g>
+      <use xlink:href="#mcff1f84c68" x="192.64475" y="37.85" style="fill: #00753f; stroke: #00753f"/>
+     </g>
+    </g>
+    <g id="text_15">
+     <!-- Shared set, made without this eye -->
+     <g transform="translate(210.64475 41.35) scale(0.1 -0.1)">
+      <defs>
+       <path id="Jost-Regular-2a" d="M 678 1357 
+L 243 1062 
+Q 390 768 624 509 
+Q 858 250 1168 93 
+Q 1478 -64 1843 -64 
+Q 2112 -64 2358 25 
+Q 2605 115 2800 281 
+Q 2995 448 3107 685 
+Q 3219 922 3219 1216 
+Q 3219 1523 3110 1744 
+Q 3002 1965 2832 2121 
+Q 2662 2278 2464 2380 
+Q 2266 2483 2086 2547 
+Q 1696 2682 1469 2819 
+Q 1242 2957 1146 3113 
+Q 1050 3270 1050 3456 
+Q 1050 3674 1216 3850 
+Q 1382 4026 1747 4026 
+Q 2010 4026 2192 3923 
+Q 2374 3821 2502 3661 
+Q 2630 3501 2714 3334 
+L 3181 3603 
+Q 3072 3840 2880 4054 
+Q 2688 4269 2416 4406 
+Q 2144 4544 1779 4544 
+Q 1402 4544 1107 4393 
+Q 813 4243 646 3980 
+Q 480 3718 480 3386 
+Q 480 3078 598 2867 
+Q 717 2656 902 2512 
+Q 1088 2368 1293 2275 
+Q 1498 2182 1664 2125 
+Q 1920 2035 2147 1923 
+Q 2374 1811 2515 1632 
+Q 2656 1453 2656 1152 
+Q 2656 845 2438 646 
+Q 2221 448 1862 448 
+Q 1594 448 1382 563 
+Q 1171 678 1001 883 
+Q 832 1088 678 1357 
+z
+" transform="scale(0.015625)"/>
+       <path id="Jost-Regular-6b" d="M 32 2944 
+L 1312 -224 
+L 2150 1920 
+L 3040 -224 
+L 4320 2944 
+L 3744 2944 
+L 3002 1018 
+L 2144 3168 
+L 1344 1030 
+L 608 2944 
+L 32 2944 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#Jost-Regular-2a"/>
+      <use xlink:href="#Jost-Regular-4e" transform="translate(54.796875 0)"/>
+      <use xlink:href="#Jost-Regular-3c" transform="translate(107.296875 0)"/>
+      <use xlink:href="#Jost-Regular-62" transform="translate(155.390625 0)"/>
+      <use xlink:href="#Jost-Regular-47" transform="translate(188.1875 0)"/>
+      <use xlink:href="#Jost-Regular-46" transform="translate(239.6875 0)"/>
+      <use xlink:href="#Jost-Regular-1" transform="translate(296.6875 0)"/>
+      <use xlink:href="#Jost-Regular-63" transform="translate(326.6875 0)"/>
+      <use xlink:href="#Jost-Regular-47" transform="translate(366.984375 0)"/>
+      <use xlink:href="#Jost-Regular-64" transform="translate(418.484375 0)"/>
+      <use xlink:href="#Jost-Regular-b3" transform="translate(442.484375 0)"/>
+      <use xlink:href="#Jost-Regular-1" transform="translate(473.28125 0)"/>
+      <use xlink:href="#Jost-Regular-57" transform="translate(503.28125 0)"/>
+      <use xlink:href="#Jost-Regular-3c" transform="translate(581.28125 0)"/>
+      <use xlink:href="#Jost-Regular-46" transform="translate(629.375 0)"/>
+      <use xlink:href="#Jost-Regular-47" transform="translate(686.375 0)"/>
+      <use xlink:href="#Jost-Regular-1" transform="translate(737.875 0)"/>
+      <use xlink:href="#Jost-Regular-6b" transform="translate(767.875 0)"/>
+      <use xlink:href="#Jost-Regular-4f" transform="translate(835.875 0)"/>
+      <use xlink:href="#Jost-Regular-64" transform="translate(861.875 0)"/>
+      <use xlink:href="#Jost-Regular-4e" transform="translate(885.875 0)"/>
+      <use xlink:href="#Jost-Regular-5a" transform="translate(938.375 0)"/>
+      <use xlink:href="#Jost-Regular-65" transform="translate(992.96875 0)"/>
+      <use xlink:href="#Jost-Regular-64" transform="translate(1045.46875 0)"/>
+      <use xlink:href="#Jost-Regular-1" transform="translate(1069.46875 0)"/>
+      <use xlink:href="#Jost-Regular-64" transform="translate(1099.46875 0)"/>
+      <use xlink:href="#Jost-Regular-4e" transform="translate(1123.46875 0)"/>
+      <use xlink:href="#Jost-Regular-4f" transform="translate(1175.96875 0)"/>
+      <use xlink:href="#Jost-Regular-63" transform="translate(1201.96875 0)"/>
+      <use xlink:href="#Jost-Regular-1" transform="translate(1242.265625 0)"/>
+      <use xlink:href="#Jost-Regular-47" transform="translate(1272.265625 0)"/>
+      <use xlink:href="#Jost-Regular-6d" transform="translate(1322.265625 0)"/>
+      <use xlink:href="#Jost-Regular-47" transform="translate(1364.765625 0)"/>
+     </g>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p1c88dc0dd2">
+   <rect x="48.028125" y="50.10016" width="368.28" height="149.688"/>
+  </clipPath>
+ </defs>
+</svg>
