@@ -31,3 +31,11 @@ test('the shared set keeps at least 90% in the main result and in every check', 
   assert.ok(data.main.mean_kept.shared >= 0.9);
   for (const [n, c] of Object.entries(data.checks)) assert.ok(c.mean_kept.shared >= 0.9, n);
 });
+test('the alphabet table matches the alphabet on the page', () => {
+  const rows = readFileSync(new URL('../docs/alphabet.csv', import.meta.url), 'utf8').trim().split('\n').slice(1);
+  assert.equal(rows.length, 26);
+  rows.forEach((r, i) => {
+    const [c, on, n] = r.split(','), g = data.sets.shared[i], want = g.flatMap((v, e) => v ? ['ABCDEF'[Math.floor(e / 10)] + (e % 10 + 1)] : []);
+    assert.equal(c, data.letters[i]); assert.deepEqual(on.split(' '), want); assert.equal(+n, want.length);
+  });
+});
