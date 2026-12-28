@@ -1,0 +1,68 @@
+# Analysis plan
+
+Written and uploaded before the main analysis was run. Anything changed later is listed at the bottom under "Changes to the plan", with the reason.
+
+## Question
+
+A retinal implant does not draw neat dots. Each electrode also sets off nerve fibres that run past it, so the person sees a streak, and the streak is different in every eye. If we design 26 symbols that are easy to tell apart through an implant, **does each eye need its own set, or does one set work for everyone?**
+
+Lesner and Beyeler (SymbolSight, 2026) showed in simulation that swapping letters for easier symbols helps. They used one generic eye and named user-specific maps and personal codebooks as future work. That is the part tested here.
+
+## Eyes
+
+Four eyes, using the published values for four people with Argus implants (Beyeler et al. 2019, Tables 2 and 3).
+
+| Eye | rho (um) | lambda (um) | Array centre (um) | Rotation (deg) | Optic disc (deg) |
+|---|---|---|---|---|---|
+| 1 | 410 | 1190 | -651, -707 | -49.3 | 14.0, 2.40 |
+| 2 | 315 | 500 | -1331, -850 | -28.4 | 16.2, 1.38 |
+| 3 | 144 | 1414 | -2142, 102 | -53.9 | 17.7, 1.45 |
+| 4 | 437 | 1420 | -1807, 401 | -22.1 | 16.3, 2.37 |
+
+All four are simulated with the 60-electrode Argus II layout. Person 1 really had the older 16-electrode Argus I, so Eye 1 is "that retina with the later device".
+
+## Model of what is seen
+
+The axon map model (Beyeler et al. 2019) in the form used by the open-source package pulse2percept: at each point, the strongest response along the nerve fibre that starts there, where each electrode adds amp x exp(-d^2 / 2 rho^2) x exp(-s^2 / 2 lambda^2). Our own code must match pulse2percept on test patterns before anything else is run. Every picture is scaled so its brightest point is 1.
+
+## Alphabets compared
+
+1. **Latin**: capital letters in a geometric sans font, six electrodes tall.
+2. **Braille**: six dots, two electrodes apart.
+3. **Personal**: 26 symbols chosen for that eye.
+4. **Shared**: 26 symbols chosen for the other three eyes and never tuned on the eye being tested.
+5. **Borrowed**: another single eye's personal set.
+
+Sets 3 to 5 are picked from the same pool of about 4,000 connected stroke shapes, 4 to 14 electrodes each, all fully on.
+
+## Reader
+
+An ideal reader who has learned what each symbol looks like through that eye, looking at a picture with random noise added. It picks the closest of the 26.
+
+The noise level is the only free number. It is set so that the average over the four eyes on the letters L T E J F H I U equals 72.3%, the score of 21 real Argus II users (da Cruz et al. 2013).
+
+**Check against people.** With the noise fixed, we predict the other two letter groups from the same trial, which were 55.0% (A Z Q V N W O C D M) and 51.7% (K R G X B Y S P). We report how close we get, good or bad.
+
+## Main measure and decision rule
+
+**Noise tolerance**: the noise level at which 26-way accuracy falls to 72.3%. We use this and not plain accuracy, because plain accuracy may hit 100% for every designed set.
+
+- If the shared set keeps **at least 90%** of the personal set's noise tolerance, averaged over the four eyes, we say one alphabet is enough.
+- If it keeps less, we say eyes need their own.
+
+Four eyes are too few for a p value, so we show all four and give none.
+
+## Second question
+
+Which measurement of a person matters most? Using 40 made-up eyes drawn evenly from the range of the four real ones, we design each eye's set with one thing wrong at a time (rho, lambda, or implant position and rotation, replaced by the average) and record how much noise tolerance is lost.
+
+## Checks that could break the result
+
+- Seen shape reduced to on or off (cut at 1/e), as in the 2019 paper
+- A reader who does not know exactly where the symbol will appear
+- The different implant positions stored in pulse2percept
+- One in ten electrodes dead
+
+## What this cannot show
+
+It is a simulation. No implant user or any other person has been tested. It does not model fading, flicker, eye movement or learning, and it is not advice for anyone with an implant.
