@@ -18,7 +18,7 @@
 {\large A Simulation Study of Symbol Sets for Retinal Implants\par}\vspace{11pt}
 {\large Caleb John Daniel Balakumar\par}\vspace{11pt}
 \begin{minipage}{.88\textwidth}\small
-\textbf{Abstract.} Retinal implants give blind people streaks of light instead of neat dots, and the streaks differ from eye to eye. Earlier work showed in simulation that symbols chosen to be easy to tell apart beat normal letters, but left open whether each person would need their own set. I simulated the eyes of four published implant users and measured how much visual noise each alphabet could withstand. With every electrode working, one shared set withstood 96\% as much noise as a set made for that person, and normal letters 48\%. Real users, however, had 34 of 60 electrodes in use on average. With their real electrode counts the shared set fell to 78\%, below a 90\% rule fixed in advance. Sets chosen from the list of working electrodes alone, without using the eye they were tested on, kept 95\%. In simulation, then, an alphabet should be fitted to the implant, and the eye may not need to be measured. The simulated reader does not match real users on slanted and round letters, so these results rank alphabets and do not forecast reading scores. No person has tested the symbols.\par\vspace{5pt}
+\textbf{Abstract.} Retinal implants give blind people streaks of light instead of neat dots, and the streaks differ from eye to eye. Earlier work showed in simulation that symbols chosen to be easy to tell apart beat normal letters, but left open whether each person would need their own set. I simulated the eyes of four published implant users and measured how much visual noise each alphabet could withstand. With every electrode working, one shared set withstood 96\% as much noise as a set made for that person, and normal letters 48\%. Real users, however, had 34 of 60 electrodes in use on average. With their real electrode counts the shared set fell to 78\%, below a 90\% rule fixed in advance. Sets chosen from the list of working electrodes alone, without using the eye they were tested on, kept 95\%. In simulation, then, an alphabet should be fitted to the implant, and the eye may not need to be measured. The simulated reader does not match real users on slanted and round letters, so these results rank alphabets and do not forecast reading scores. In a first informal test, three sighted friends identified 36 of 60 simulated symbols (60\%) and 33 of 60 normal letters (55\%). Two did better with symbols and one did worse. This is too few people to draw a conclusion, and none were implant users.\par\vspace{5pt}
 \textbf{Keywords:} retinal prosthesis, axon map model, phosphene, Argus II, prosthetic reading
 \end{minipage}\end{center}\vspace{14pt}]
 
@@ -125,6 +125,9 @@ The project website takes any list of working electrodes and returns 26 symbols 
 \caption{One alphabet for all four eyes, for an implant with every electrode working. Letters were matched to the symbols that look most like them.}\label{fig:symbols}
 \end{figure*}
 
+\subsection{A first try with people}
+In a first informal test, three sighted friends identified 36 of 60 simulated symbols (60\%) and 33 of 60 normal letters (55\%). Two did better with symbols and one did worse. This is too few people to draw a conclusion, and none were implant users. Each saw 20 letters and 20 symbols in mixed order through person~1's simulated eye at noise 0.5, and picked each from 8 pictures.
+
 \section{Discussion}
 \subsection{What the result means}
 The personal set in the broken-electrode test knew two things: how the eye smears light, and which electrodes work. Most of its advantage over the shared set came from the second. The two cost very different amounts to learn. Measuring an eye means sessions in which the person draws each spot of light. The electrodes in use are already in the implant's settings. If this holds in people, a clinic could make a good alphabet from the settings alone, and remake it when an electrode fails.
@@ -146,7 +149,7 @@ Complex (K, R, G, S, \ldots) & 52\% & 63\% & 64\%\\\bottomrule
 
 \subsection{Limitations}
 \begin{itemize}
-\item This is a simulation. No implant user, and no other person, has tested these symbols.
+\item This is a simulation. Only three sighted friends have tried the symbols, informally, and no implant user has.
 \item There are only four real eyes, and the 40 made-up ones come from the same range.
 \item Which electrodes failed is not published, so I broke them at random. Real ones may fail in patches.
 \item Fading, flicker, eye movement and learning are left out. Learning time could decide whether any new alphabet is worth it.
@@ -155,7 +158,7 @@ Complex (K, R, G, S, \ldots) & 52\% & 63\% & 64\%\\\bottomrule
 \end{itemize}
 
 \subsection{Next steps}
-The first step is a test in which sighted volunteers read these pictures on a screen, with learning time measured. If the ranking holds, the next is one session with an implant user. It could work like the 2012 braille study, in which one user read shapes sent straight to his implant and got 89\% of single letters right~\cite{lauritzen}.
+The first step is a larger test in which sighted volunteers read these pictures on a screen, with learning time measured. If the ranking holds, the next is one session with an implant user. It could work like the 2012 braille study, in which one user read shapes sent straight to his implant and got 89\% of single letters right~\cite{lauritzen}.
 
 \section{Conclusion}
 In simulation, a retinal implant user does not need an alphabet made for their eye. With a fully working implant, one shared set is enough. With the electrode losses that real users have, it is not, but a set chosen from the list of working electrodes does almost as well as a personal one.
