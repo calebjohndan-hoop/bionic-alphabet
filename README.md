@@ -109,6 +109,6 @@ Simulation only. In a first informal test, three sighted friends identified 36 o
 
 ## AI use
 
-I researched this together with Claude and used Claude for coding. The full AI use note is on the Devpost page.
+I researched this together with Claude and used Claude for coding.
 
 MIT licence for the code.
