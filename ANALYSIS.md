@@ -65,7 +65,7 @@ Which measurement of a person matters most? Using 40 made-up eyes drawn evenly f
 
 ## What this cannot show
 
-It is a simulation. No implant user or any other person has been tested. It does not model fading, flicker, eye movement or learning, and it is not advice for anyone with an implant.
+It is a simulation. No implant user has been tested. (Added Dec 29, after the analysis: In a first informal test, three sighted friends identified 36 of 60 simulated symbols (60%) and 33 of 60 normal letters (55%). Two did better with symbols and one did worse. This is too few people to draw a conclusion, and none were implant users. Each saw 20 letters and 20 symbols in mixed order through person 1's simulated eye at noise 0.5, and picked each from 8 pictures.) It does not model fading, flicker, eye movement or learning, and it is not advice for anyone with an implant.
 
 ## Changes to the plan
 

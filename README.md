@@ -94,7 +94,7 @@ python science/paper_figures.py  # figures for the paper, then: cd paper && pdfl
 
 ## Limits
 
-Simulation only. No implant user or any other person has tested these symbols. Which electrodes fail is a guess: they were broken at random. Four eyes is a small group, and person 1 really had an older 16 electrode implant. Fading, flicker, eye movement and learning are left out. This is not medical advice.
+Simulation only. In a first informal test, three sighted friends identified 36 of 60 simulated symbols (60%) and 33 of 60 normal letters (55%). Two did better with symbols and one did worse. This is too few people to draw a conclusion, and none were implant users. Each saw 20 letters and 20 symbols in mixed order through person 1's simulated eye at noise 0.5, and picked each from 8 pictures. Which electrodes fail is a guess: they were broken at random. Four eyes is a small group, and person 1 really had an older 16 electrode implant. Fading, flicker, eye movement and learning are left out. This is not medical advice.
 
 ## Sources
 
@@ -109,6 +109,6 @@ Simulation only. No implant user or any other person has tested these symbols. W
 
 ## AI use
 
-I researched this together with Claude and used Claude for coding.
+I researched this together with Claude and used Claude for coding. The full AI use note is on the Devpost page.
 
 MIT licence for the code.
