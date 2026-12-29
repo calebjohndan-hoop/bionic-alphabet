@@ -1,0 +1,82 @@
+{
+ "users": 96,
+ "left_out": 1,
+ "groups": {
+  "all": {
+   "users": 95,
+   "latin": 0.42279927974609055,
+   "shared": 0.7839372251051246,
+   "electrodes_known": 0.9494365962388949,
+   "page": 0.8510080062404801,
+   "worst_electrodes_known": 0.8666654452901312,
+   "fails": {
+    "latin": 5,
+    "shared": 8,
+    "electrodes_known": 0,
+    "page": 5
+   }
+  },
+  "40 or more": {
+   "users": 36,
+   "latin": 0.4810994213415283,
+   "shared": 0.9309403184894668,
+   "electrodes_known": 0.9549960867917672,
+   "page": 0.9044009087179593,
+   "worst_electrodes_known": 0.895154223877815,
+   "fails": {
+    "latin": 0,
+    "shared": 0,
+    "electrodes_known": 0,
+    "page": 0
+   }
+  },
+  "20 to 39": {
+   "users": 40,
+   "latin": 0.45751414454968453,
+   "shared": 0.8320473961868394,
+   "electrodes_known": 0.9419456775862907,
+   "page": 0.8911376533794424,
+   "worst_electrodes_known": 0.8803175715450464,
+   "fails": {
+    "latin": 0,
+    "shared": 0,
+    "electrodes_known": 0,
+    "page": 0
+   }
+  },
+  "under 20": {
+   "users": 19,
+   "latin": 0.23925192766295866,
+   "shared": 0.40412047746802343,
+   "electrodes_known": 0.9546731797231467,
+   "page": 0.6653590391484934,
+   "worst_electrodes_known": 0.8666654452901312,
+   "fails": {
+    "latin": 5,
+    "shared": 8,
+    "electrodes_known": 0,
+    "page": 5
+   }
+  }
+ },
+ "page_against_letters": {
+  "users_20_or_more": 76,
+  "mean": 1.936785616206209,
+  "min": 1.5501608536095048,
+  "max": 2.625760242738816,
+  "better": 76,
+  "anywhere": {
+   "users": 76,
+   "mean": 1.6530543134877593,
+   "min": 1.3435351794298636,
+   "max": 2.405181274767041,
+   "better": 76
+  }
+ },
+ "by_eye": {
+  "1": 0.964467806217116,
+  "2": 0.9702725473227458,
+  "3": 0.9099117051493405,
+  "4": 0.9532533580067034
+ }
+}
