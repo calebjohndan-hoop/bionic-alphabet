@@ -39,3 +39,16 @@ test('the alphabet table matches the alphabet on the page', () => {
     assert.equal(c, data.letters[i]); assert.deepEqual(on.split(' '), want); assert.equal(+n, want.length);
   });
 });
+
+test('the alphabet maker uses only working electrodes and gives 26 different symbols', async () => {
+  const { makeAlphabet, byLetter, unpack } = await import('../docs/js/make.js');
+  const shapes = JSON.parse(readFileSync(new URL('../docs/shapes.json', import.meta.url))).map(unpack);
+  const data = JSON.parse(readFileSync(new URL('../docs/data.json', import.meta.url)));
+  const on = Array.from({ length: 60 }, (_, i) => i * 7 % 60 < 34), eyes = Object.values(data.eyes).slice(0, 2);
+  const a = makeAlphabet(eyes, shapes, on), b = makeAlphabet(eyes, shapes, on);
+  assert.deepEqual(a, b);
+  assert.equal(new Set(a.map(p => p.join(''))).size, 26);
+  assert.ok(a.every(p => p.every((v, e) => !v || on[e])));
+  assert.deepEqual(byLetter(a, data.sets.latin).map(p => p.join('')).sort(), a.map(p => p.join('')).sort());
+  assert.equal(makeAlphabet(eyes, shapes, on.map((_, i) => i < 3)), null);
+});
