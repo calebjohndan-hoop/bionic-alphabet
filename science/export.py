@@ -29,13 +29,16 @@ data = {'eyes': {k: {**v, 'od': list(v['od'])} for k, v in EYES.items()}, 'lette
                  **{f'personal{k}': by_letter(main['sets'][f'personal{k}']) for k in EYES}},
         'main': main_, 'checks': {k: {'mean_kept': v['mean_kept'], 'kept': v['kept']} for k, v in {**checks, 'anywhere': shapes}.items()},
         'virtual': virtual['summary'],
-        'shape_gain': shapes['gain_over_letters'], 'new_eyes': new_eyes}
+        'shape_gain': shapes['gain_over_letters'], 'new_eyes': new_eyes,
+        'broken': load('broken_summary.json'), 'glimpses': load('glimpses.json'), 'looks': 100}
 json.dump(data, open(os.path.join(ROOT, 'docs', 'data.json'), 'w'), separators=(',', ':'))
 with open(os.path.join(ROOT, 'docs', 'alphabet.csv'), 'w') as f:
     f.write('letter,electrodes on (Argus II row and column),how many\n')
     for c, g in zip(LETTERS, data['sets']['shared']):
         on = [f"{'ABCDEF'[i // 10]}{i % 10 + 1}" for i, v in enumerate(g) if v]
         f.write(f"{c},{' '.join(on)},{len(on)}\n")
+# the first 1,000 shapes, 60 electrodes packed in 15 hex digits, for the alphabet maker
+json.dump([format(int(''.join(map(str, p)), 2), '015x') for p in P[:1000].astype(int)], open(os.path.join(ROOT, 'docs', 'shapes.json'), 'w'), separators=(',', ':'))
 pat = [L[0], L[22], B[25], np.array(data['sets']['shared'][6], float)]
 gold = {k: np.round(Eye(**p).see(np.array(pat))[:, ::7], 5).tolist() for k, p in EYES.items()}
 json.dump({'patterns': [np.asarray(a, float).tolist() for a in pat], 'every': 7, 'pictures': gold},

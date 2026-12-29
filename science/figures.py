@@ -74,4 +74,4 @@ def symbols(path):
 
 
 if __name__ == '__main__':
-    eyes(f'{ROOT}/docs/eyes.png'); cover(f'{ROOT}/docs/cover.png'); eyes(f'{ROOT}/paper/eyes.png', dark=False); kept(f'{ROOT}/paper/kept.svg'); symbols(f'{ROOT}/paper/symbols.svg')
+    eyes(f'{ROOT}/docs/eyes.png'); cover(f'{ROOT}/docs/cover.png'); eyes(f'{ROOT}/paper/eyes.png', dark=False)
