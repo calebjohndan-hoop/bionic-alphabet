@@ -77,3 +77,19 @@ Added after the main result was known.
 - **The unsure reader**: the plan did not say how unsure. We used up to one degree in any direction.
 - **A correction.** The question above says SymbolSight used "one generic eye". That is wrong. It used three generic levels of distortion, and no individual person's eye. The gap we test is the same.
 - **Two later checks.** `science/shapes_virtual.py` tries the alphabet shown on the page in the 40 made-up eyes. We also recomputed the main result with pulse2percept's own pictures and a separately written reader, with five different sets of random noise. The shared sets kept 96.1% to 96.4% on average, and normal letters 48.1% to 48.2%.
+
+
+## A second plan: broken electrodes (written December 29, before it was run)
+
+**Why.** The first plan broke one in ten electrodes. Real users had far fewer working. Table 1 of da Cruz et al. 2013 lists the electrodes in use for 24 people: 5 to 60 of the 60, 34 on average. A person's own set could be built around their broken electrodes. A shared set can't. So this is the fairest way we know to make the shared set lose.
+
+**Made-up users.** Each of the four eyes with each of the 24 electrode counts, 96 in all. Which electrodes work is not published, so they are drawn at random (seed 2026).
+
+**Sets.**
+1. Normal letters.
+2. Shared: the main-test set made without that eye, unchanged, all electrodes assumed working.
+3. Personal, map known: picked again from the same 4,000 shapes for that eye with its working electrodes known.
+
+**Measure.** Noise tolerance as in the main test (26 choices, 72.3%), one-degree picture grid. A user for whom even set 3 can't reach 72.3% without noise is counted as "no alphabet works" and left out of the average. We say how many.
+
+**Rule, fixed now.** If the shared set keeps at least 90% of set 3 on average, one alphabet is enough even with broken electrodes. If not, we say so in the summary, and give the result for 40 or more, 20 to 39 and under 20 working electrodes.
