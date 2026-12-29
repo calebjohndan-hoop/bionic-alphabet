@@ -37,7 +37,8 @@ export function electrodes({ x, y, rot }) { // Argus II, 6 rows by 10 columns, 5
 }
 
 export class Eye {
-  constructor(p) {
+  constructor(p, step = STEP) { // step: how fine the picture is, in degrees
+    const W = this.w = (XR[1] - XR[0]) / step + 1, H = this.h = (YR[1] - YR[0]) / step + 1;
     this.p = p;
     this.E = electrodes(p);
     const { rho, lam, od } = p;
@@ -85,7 +86,7 @@ export class Eye {
     const sx = [], sy = [], sw = [];
     this.start = new Int32Array(W * H + 1);
     for (let j = 0, q = 0; j < H; j++) for (let i = 0; i < W; i++, q++) {
-      const [u, v] = dvaToRet(XR[0] + i * STEP, YR[0] + j * STEP);
+      const [u, v] = dvaToRet(XR[0] + i * step, YR[0] + j * step);
       const [seg, d0] = nearest(u, v);
       for (let k = seg; k >= first[seg]; k--) {
         const d = d0 + arc[seg] - arc[k];
@@ -107,7 +108,7 @@ export class Eye {
   }
   // pattern: 60 electrode levels from 0 to 1. Returns W x H brightness, bottom row first, brightest = 1.
   see(pattern, scale = true) {
-    const v = new Float32Array(this.sx.length), out = new Float32Array(W * H);
+    const v = new Float32Array(this.sx.length), out = new Float32Array(this.w * this.h);
     pattern.forEach((a, e) => { if (a > 0) { const c = this.column(e); for (let i = 0; i < v.length; i++) v[i] += a * c[i]; } });
     let top = 0;
     for (let q = 0; q < out.length; q++) {
