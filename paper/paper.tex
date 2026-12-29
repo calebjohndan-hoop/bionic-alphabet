@@ -1,0 +1,181 @@
+\documentclass[10pt,a4paper,twocolumn]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}\usepackage[scaled=.92]{helvet}
+\usepackage{amsmath,graphicx,array,booktabs,microtype,xurl,enumitem,titlesec,balance}
+\usepackage[margin=18mm,top=19mm,bottom=20mm,columnsep=7mm]{geometry}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage[hidelinks,pdftitle={One Alphabet for Every Bionic Eye?},pdfauthor={Caleb John Daniel Balakumar}]{hyperref}
+\titleformat{\section}{\large\bfseries}{\thesection.}{.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{.5em}{}
+\titlespacing*{\section}{0pt}{10pt plus 2pt}{4pt}\titlespacing*{\subsection}{0pt}{7pt plus 2pt}{2pt}
+\setlength{\parindent}{1em}\setlist{leftmargin=1.2em,itemsep=1pt,topsep=2pt}
+\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{4pt}\emergencystretch=1.5em
+\usepackage{textcomp}\newcommand{\um}{\,\textmu m}
+
+\urlstyle{same}\begin{document}
+\twocolumn[\begin{center}
+{\LARGE\bfseries One Alphabet for Every Bionic Eye?\par}\vspace{5pt}
+{\large A Simulation Study of Symbol Sets for Retinal Implants\par}\vspace{11pt}
+{\large Caleb John Daniel Balakumar\par}\vspace{11pt}
+\begin{minipage}{.88\textwidth}\small
+\textbf{Abstract.} Retinal implants give blind people streaks of light instead of neat dots, and the streaks differ from eye to eye. Earlier work showed in simulation that symbols chosen to be easy to tell apart beat normal letters, but left open whether each person would need their own set. I simulated the eyes of four published implant users and measured how much visual noise each alphabet could withstand. With every electrode working, one shared set withstood 96\% as much noise as a set made for that person, and normal letters 48\%. Real users, however, had 34 of 60 electrodes in use on average. With their real electrode counts the shared set fell to 78\%, below a 90\% rule fixed in advance. Sets chosen from the list of working electrodes alone, without using the eye they were tested on, kept 95\%. In simulation, then, an alphabet should be fitted to the implant, and the eye may not need to be measured. The simulated reader does not match real users on slanted and round letters, so these results rank alphabets and do not forecast reading scores. No person has tested the symbols.\par\vspace{5pt}
+\textbf{Keywords:} retinal prosthesis, axon map model, phosphene, Argus II, prosthetic reading
+\end{minipage}\end{center}\vspace{14pt}]
+
+\section{Introduction}
+In retinitis pigmentosa the light-sensing cells die, but many of the nerve cells behind them survive. An epiretinal implant such as the Argus~II stimulates those survivors with 60 electrodes. The current also sets off nerve fibres that pass underneath on their way to the optic nerve, from cells that sit further away. The brain places the light where those cells are, so one electrode often looks like a streak along the path of the fibre~\cite{beyeler}.
+
+This makes reading hard. In a trial with up to 21 users per test, scores were 72.3\% on capitals made of straight strokes, but 55.0\% and 51.7\% on two harder letter groups~\cite{dacruz}. SymbolSight showed in simulation that replacing letters with easier symbols should greatly reduce confusion~\cite{symbolsight}. It used three generic levels of blur and not any real person's eye. It named user-specific maps as future work, and left open whether personal codebooks would help.
+
+The answer matters in practice. If every user needs a custom alphabet, each one needs a fitting session, and teaching material cannot be shared. If one alphabet works for all, it can be made once and taught to everyone. This paper asks two questions:
+\begin{enumerate}
+\item Does each person need their own alphabet when the implant is fully working?
+\item Does the answer change with the number of working electrodes that real users have?
+\end{enumerate}
+
+\begin{figure*}[t]\centering
+\includegraphics[width=.93\textwidth]{eyes.png}
+\caption{The same electrodes seen through four eyes, according to the model. Top: the letter R. Bottom: the new symbol for R. Everything is tilted because the implant sits at an angle on the retina.}\label{fig:eyes}
+\end{figure*}
+
+\section{Methods}
+\subsection{Eyes and implant}
+I used the fitted streak width ($\rho$, 144 to 437\um) and streak length ($\lambda$, 500 to 1,420\um), implant position, implant angle and optic disc position of the four people in Tables 2 and 3 of Beyeler et al.~\cite{beyeler}. All four were simulated with the 60-electrode Argus~II layout, 6 rows by 10 columns. Person~1 really had the older 16-electrode Argus~I.
+
+\subsection{Model of what is seen}
+In the axon map model~\cite{beyeler}, the brightness at a point is the strongest summed drive along the nerve fibre that ends there:
+\begin{equation}
+I(\mathbf{x})=\max_{s\in F(\mathbf{x})}\;\sum_{e}a_e\exp\!\left(-\frac{d_e(s)^2}{2\rho^2}-\frac{\ell(s)^2}{2\lambda^2}\right)
+\end{equation}
+Here $F(\mathbf{x})$ is the fibre, $a_e$ the level of electrode $e$, $d_e(s)$ its distance from fibre point $s$, and $\ell(s)$ the distance along the fibre from $s$ to the cell body. Fibre paths follow Jansonius et al.~\cite{jansonius}, and the conversion from visual angle to retina follows Watson~\cite{watson}. My code agrees with the reference package pulse2percept 0.11~\cite{p2p} to within 0.01\% of peak brightness on test patterns in all four eyes. Every picture is scaled to the same peak.
+
+\subsection{Simulated reader and noise tolerance}
+The reader knows all 26 pictures $P_i$ as seen through that eye. It is shown one of them with independent Gaussian noise of standard deviation $\sigma$ on every grid point, and picks the closest:
+\begin{equation}
+\hat\imath=\arg\min_i\,\lVert P_k+\sigma\mathbf{n}-P_i\rVert^2
+\end{equation}
+\emph{Noise tolerance} is the $\sigma$ at which the reader falls to 72.3\% correct, the real users' score on straight letters, over 20,000 flashes per symbol. The grid was half a degree in the main test and one degree in the broken-electrode tests.
+
+\subsection{Alphabets}
+A search picked 26 symbols from 4,000 connected stroke shapes of 4 to 14 electrodes. It swapped symbols to minimise the summed chance of mix-ups, $\sum_{i<j}\exp(-d_{ij}^2/8\sigma^2)$, where $d_{ij}$ is the distance between two pictures. Five kinds of alphabet were compared:
+\begin{itemize}
+\item \emph{Personal}: searched for one eye.
+\item \emph{Shared}: searched for the other three eyes and tested on the one left out.
+\item \emph{Borrowed}: another single person's personal set.
+\item \emph{Normal letters}: capitals in a geometric sans font, like the one in the trial.
+\item \emph{Braille}: the usual six-dot letters.
+\end{itemize}
+
+\subsection{Broken electrodes}
+Table~1 of the 2013 trial~\cite{dacruz} lists the electrodes in use for 24 people, from 5 to 60. I gave each of the four eyes each of those counts, which makes 96 made-up users, and chose the broken electrodes at random. The personal set was searched again, knowing both the eye and the working electrodes. A further set knew the working electrodes but was searched using only the other three eyes.
+
+\subsection{Rules fixed in advance}
+Before each main test I wrote down the measure and one rule: an alphabet passes if it keeps at least 90\% of the personal set's noise tolerance on average. The plan for the main test and the plan for the shared set with broken electrodes were on GitHub before those tests ran. The plan for the set that knows only the working electrodes was written before its test but uploaded afterwards, because my browser connection dropped. Four eyes are too few for a $p$ value, so none is given.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{results.pdf}
+\caption{Noise tolerance of each alphabet as a share of the personal set. The red line is the 90\% rule. (a)~All electrodes working. For the borrowed set, the mean of the other three people's sets is shown. (b)~Real electrode counts. Small marks are single made-up users and large marks are means. A value of 0 means the reader never reached 72.3\%. Values just over 100\% occur because the search does not always find the best set.}\label{fig:results}
+\end{figure}
+
+\section{Results}
+\subsection{With a working implant, one alphabet is enough}
+Shared sets kept 99\%, 97\%, 91\% and 99\% of the personal tolerance in the four eyes, 96\% on average (Fig.~\ref{fig:results}a). That passes the rule. Even one other person's set kept 93\% on average. Normal letters kept 48\% and braille 39\%. Nearly all the gain therefore comes from leaving normal letters behind, and little from making the set personal. Person~3 loses the most. Their streaks are far thinner than the others', so this is the eye least like the three the set was made for.
+
+The result held in six further checks (Table~\ref{tab:checks}). Smoothing the edge along the midline brings one eye to 89.8\%, just under 90\%, though the average stays above it.
+
+I also drew 40 made-up eyes from the range of the four real ones. The set made for the four real eyes kept 97.5\% on average and 91.5\% at worst. Designing with the wrong streak width cost 3.0\%, and the wrong streak length or implant position 0.3\% or less. Using an average eye for everyone cost 5.0\%.
+
+\begin{table}[t]\centering\small
+\caption{Checks on the main result. Noise tolerance as a share of the personal set.}\label{tab:checks}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.47\columnwidth}rrr@{}}\toprule
+ & \multicolumn{2}{c}{Shared set} & Normal\\\cmidrule(lr){2-3}
+What was changed & mean & worst & letters\\\midrule
+Nothing (main result) & 96\% & 91\% & 48\%\\
+Symbol lands up to 1\textdegree{} off & 97\% & 90\% & 50\%\\
+Up to 4\textdegree{} off, and symbols must differ in shape & 97\% & 92\% & 63\%\\
+One in ten electrodes dead & 96\% & 90\% & 49\%\\
+Picture only on or off & 98\% & 95\% & 61\%\\
+Implant positions stored in pulse2percept & 96\% & 91\% & 49\%\\
+Midline edge smoothed & 95\% & 90\% & 47\%\\\bottomrule
+\end{tabular}\end{table}
+
+\subsection{Broken electrodes change the answer}
+With real electrode counts the shared set kept 78\% on average, so it failed the rule (Table~\ref{tab:broken}, Fig.~\ref{fig:results}b). For 8 users it never reached the target score at any noise level. Sets that knew only the working electrodes kept 95\% and passed. They averaged 91\% or more in every eye, and the worst single user kept 87\%. One user with 5 electrodes was left out, as planned, because the personal search found no set that worked.
+
+I scored the saved sets again with a separately written reader, finer pictures and fresh noise. It gave 95.1\%, 78.4\% and 42.1\% for the three alphabets in Table~\ref{tab:broken}, against 94.9\%, 78.4\% and 42.3\%.
+
+\begin{table}[t]\centering\small
+\caption{Noise tolerance with real electrode counts, as a share of the personal set.}\label{tab:broken}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Working & & Electrodes & Shared & Normal\\
+electrodes & Users & known & set & letters\\\midrule
+40 to 60 & 36 & 95\% & 93\% & 48\%\\
+20 to 39 & 40 & 94\% & 83\% & 46\%\\
+5 to 18 & 19 & 95\% & 40\% & 24\%\\\midrule
+All & 95 & 95\% & 78\% & 42\%\\\bottomrule
+\end{tabular}\end{table}
+
+\subsection{A ready alphabet, and a tool that makes one}
+In the main test, six symbols were the same horizontal line at different heights. A person whose eyes move probably could not use that. The set in Fig.~\ref{fig:symbols}, for an implant with every electrode working, therefore comes from the strictest check in Table~\ref{tab:checks}. There, two symbols count as different only if they still differ after sliding one over the other to their best match. That check is slow, so it searched the first 1,000 shapes. The set was made for all four eyes together and handles 1.4 to 1.7 times as much noise as normal letters in them. Sets made without the eye being tested gave the same range. In the 40 made-up eyes, which it was not made for, this exact alphabet beat normal letters every time, by 1.3 to 1.7 times.
+
+The project website takes any list of working electrodes and returns 26 symbols in seconds, using a faster and rougher search. I tested it on the same made-up users, without the eye in question. Its sets handled 1.6 to 2.6 times as much noise as normal letters for all 76 users with 20 or more working electrodes.
+
+\begin{figure*}[t]\centering
+\includegraphics[width=.97\textwidth]{symbols.pdf}
+\caption{One alphabet for all four eyes, for an implant with every electrode working. Letters were matched to the symbols that look most like them.}\label{fig:symbols}
+\end{figure*}
+
+\section{Discussion}
+\subsection{What the result means}
+The personal set in the broken-electrode test knew two things: how the eye smears light, and which electrodes work. Most of its advantage over the shared set came from the second. The two cost very different amounts to learn. Measuring an eye means sessions in which the person draws each spot of light. The electrodes in use are already in the implant's settings. If this holds in people, a clinic could make a good alphabet from the settings alone, and remake it when an electrode fails.
+
+\subsection{Where the model fails}
+The trial was a closed-group test. I set the noise so that the reader matches real users on the straight letters, kept the choices to the same letter group, and compared the other two groups (Table~\ref{tab:people}). The reader scored 74\% on slanted and round letters, where people scored 55\%, and 63\% on complex letters, where people scored 52\%.
+
+The trial's own numbers explain part of this. Its letters were 41.3\textdegree{} tall and electrodes sit 1.8\textdegree{} apart~\cite{dacruz}. A letter was about 23 electrodes tall on an implant with 6 rows, so nobody saw a whole one. I therefore tried a second reader that gets 100 small glimpses at places it does not know and adds up the evidence. With noise set the same way it scores 73\%, 64\% and 64\%. Both harder groups now fall below the straight letters, as in people, though not far enough. This check was added after I had seen the main result. The new symbols would be sent whole, straight to the electrodes, so the whole-picture reader suits them better. The ranking still needs testing with people.
+
+\begin{table}[t]\centering\small
+\caption{Letters read correctly by real users~\cite{dacruz} and by two simulated readers. The noise is set on the straight letters only.}\label{tab:people}
+\begin{tabular}{@{}lrrr@{}}\toprule
+ & Real & Whole- & 100\\
+Letter group & users & letter & glimpses\\\midrule
+Straight (L, T, E, J, F, H, I, U) & 72\% & 72\% & 73\%\\
+Slanted, round (A, O, W, \ldots) & 55\% & 74\% & 64\%\\
+Complex (K, R, G, S, \ldots) & 52\% & 63\% & 64\%\\\bottomrule
+\end{tabular}\end{table}
+
+\subsection{Limitations}
+\begin{itemize}
+\item This is a simulation. No implant user, and no other person, has tested these symbols.
+\item There are only four real eyes, and the 40 made-up ones come from the same range.
+\item Which electrodes failed is not published, so I broke them at random. Real ones may fail in patches.
+\item Fading, flicker, eye movement and learning are left out. Learning time could decide whether any new alphabet is worth it.
+\item The search does not prove that a set is the best possible.
+\item The Argus~II is no longer made. More than 350 people received a Second Sight implant~\cite{spectrum}. The fibre problem can affect any implant on the inner surface of the retina, and a newer one with 256 electrodes has been tried in five people~\cite{imie}. It may not apply to implants placed under the retina.
+\end{itemize}
+
+\subsection{Next steps}
+The first step is a test in which sighted volunteers read these pictures on a screen, with learning time measured. If the ranking holds, the next is one session with an implant user. It could work like the 2012 braille study, in which one user read shapes sent straight to his implant and got 89\% of single letters right~\cite{lauritzen}.
+
+\section{Conclusion}
+In simulation, a retinal implant user does not need an alphabet made for their eye. With a fully working implant, one shared set is enough. With the electrode losses that real users have, it is not, but a set chosen from the list of working electrodes does almost as well as a personal one.
+
+\section*{Data and code availability}
+All code, results, tests and dated plans are public:\\{\small\url{https://github.com/calebjohndan-hoop/bionic-alphabet}}
+
+\section*{Use of AI}
+I did the research together with Claude, and used Claude for research, coding and drafting. I chose the idea and reviewed the work.
+
+\balance
+\begin{thebibliography}{9}\small\setlength{\itemsep}{1pt}
+\bibitem{beyeler} Beyeler M, Nanduri D, Weiland JD, Rokem A, Boynton GM, Fine I. A model of ganglion axon pathways accounts for percepts elicited by retinal implants. \emph{Scientific Reports} 2019;9:9199. \href{https://doi.org/10.1038/s41598-019-45416-4}{doi:10.1038/s41598-019-45416-4}
+\bibitem{dacruz} da Cruz L, et al. The Argus II epiretinal prosthesis system allows letter and word reading and long-term function in patients with profound vision loss. \emph{British Journal of Ophthalmology} 2013;97:632--636. \href{https://doi.org/10.1136/bjophthalmol-2012-301525}{doi:10.1136/bjophthalmol-2012-301525}
+\bibitem{symbolsight} Lesner J, Beyeler M. SymbolSight: Minimizing inter-symbol interference for reading with prosthetic vision. \emph{IEEE EMBC} 2026. \href{https://arxiv.org/abs/2601.17326}{arXiv:2601.17326}
+\bibitem{jansonius} Jansonius NM, et al. A mathematical description of nerve fiber bundle trajectories and their variability in the human retina. \emph{Vision Research} 2009;49:2157--2163. \href{https://doi.org/10.1016/j.visres.2009.04.029}{doi:10.1016/j.visres.2009.04.029}
+\bibitem{watson} Watson AB. A formula for human retinal ganglion cell receptive field density as a function of visual field location. \emph{Journal of Vision} 2014;14(7):15. \href{https://doi.org/10.1167/14.7.15}{doi:10.1167/14.7.15}
+\bibitem{p2p} Beyeler M, Boynton GM, Fine I, Rokem A. pulse2percept: A Python-based simulation framework for bionic vision. \emph{Proc.\ SciPy} 2017. \url{https://github.com/pulse2percept/pulse2percept}
+\bibitem{spectrum} Strickland E, Harris M. Their bionic eyes are now obsolete and unsupported. \emph{IEEE Spectrum} 2022. \url{https://spectrum.ieee.org/bionic-eye-obsolete}
+\bibitem{imie} Xu H, et al. First human results with the 256 channel Intelligent Micro Implant Eye (IMIE 256). \emph{Translational Vision Science \& Technology} 2021;10(10):14. \href{https://doi.org/10.1167/tvst.10.10.14}{doi:10.1167/tvst.10.10.14}
+\bibitem{lauritzen} Lauritzen TZ, et al. Reading visual braille with a retinal prosthesis. \emph{Frontiers in Neuroscience} 2012;6:168. \href{https://doi.org/10.3389/fnins.2012.00168}{doi:10.3389/fnins.2012.00168}
+\end{thebibliography}
+\end{document}
