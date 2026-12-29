@@ -1,6 +1,6 @@
 # Bionic Alphabet
 
-**Does each bionic eye need its own alphabet? In simulation, no. One shared set of 26 symbols handles 96% as much noise as a set made for that eye. Normal letters handle 48%.**
+**Does each bionic eye need its own alphabet? In simulation, no. What matters is which electrodes still work, not whose eye it is. An alphabet that knows only the working electrodes handles 95% as much noise as one made for that person.**
 
 [Try the live demo](https://calebjohndan-hoop.github.io/bionic-alphabet/) | [Read the paper (4 pages)](docs/paper.pdf) | [See the plan written before the results](ANALYSIS.md)
 
@@ -11,6 +11,25 @@
 A retinal implant doesn't draw neat dots. Each electrode also sets off nerve fibres running past it, so the person sees a streak, and the streaks differ in every eye. Lesner and Beyeler (SymbolSight, 2026) showed in simulation that easier symbols beat normal letters. They used three generic levels of blur, not any real person's eye, and left user-specific maps as future work. This project tests that open part, using the published measurements of four real implant users.
 
 ## Results
+
+**1. With every electrode working, one alphabet is enough.** A shared set, made without the eye it is tested on, handles 96% as much noise as a set made for that eye. Normal letters handle 48%.
+
+**2. With broken electrodes, it isn't.** Real users had 5 to 60 of 60 electrodes in use, 34 on average (da Cruz 2013, Table 1). In 96 made-up users with those counts, the shared set kept 78%. That fails the 90% rule we fixed first.
+
+**3. The fix needs the implant's settings, not the eye.** Sets picked from the list of working electrodes, never using the eye they were tested on, kept 95%.
+
+| Working electrodes | Knows the electrodes, not the eye | One shared set | Normal letters |
+|---|---|---|---|
+| 40 to 60 | 95% | 93% | 48% |
+| 20 to 39 | 94% | 83% | 46% |
+| 5 to 18 | 95% | 40% | 24% |
+| All 95 users | 95% | 78% | 42% |
+
+(One of the 96 users was left out, as planned, because the personal search found no set that worked.)
+
+The website has a tool that makes an alphabet for any set of working electrodes. Tested on the same users, its sets handled 1.6 to 2.6 times as much noise as normal letters for everyone with 20 or more working electrodes.
+
+### Checks on the first result
 
 Noise tolerance, as a share of a set made for that eye:
 
@@ -24,9 +43,9 @@ Noise tolerance, as a share of a set made for that eye:
 | Other published implant positions | 96% | 91% | 49% |
 | Midline edge smoothed | 95% | 90% (89.8) | 47% |
 
-The rule, fixed first, was that 90% on average means one alphabet is enough. The set made for the four real eyes also kept 97.5% on average in 40 made-up eyes. The exact alphabet on the site, tested with the strictest reader, beat normal letters in all 40 of those eyes, by 1.3 to 1.7 times.
+The set made for the four real eyes also kept 97.5% on average in 40 made-up eyes. The exact alphabet on the site, tested with the strictest reader, beat normal letters in all 40 of those eyes, by 1.3 to 1.7 times.
 
-**Where the model is wrong.** With noise set to match real Argus II users on straight letters (72.3%), it predicts 78.0% on slanted and round letters. Real users scored 55.0%. So use these numbers to rank alphabets, not to forecast how well a person would read.
+**Where the model is wrong.** With noise set to match real Argus II users on straight letters (72%), a reader who sees whole letters predicts 74% on slanted and round letters. Real users scored 55%. Part of the reason is the test itself: its letters were about 23 electrodes tall, and the implant has 6 rows. A reader given 100 small glimpses predicts 64%. So use these numbers to rank alphabets, not to forecast how well a person would read.
 
 ## Run it
 
@@ -44,13 +63,20 @@ pip install -r requirements.txt
 python tests/test_model.py    # our model against pulse2percept
 python tests/test_reader.py   # the reader against cases with known answers
 python tests/recheck_main.py  # main result again with pulse2percept and a second reader
+python tests/recheck_broken.py  # broken-electrode result again with a second reader, about 5 minutes
 python science/study.py       # main result, about 1 minute
 python science/checks.py      # robustness checks, about 6 minutes
 python science/shapes.py      # strictest check and the 26 symbols, about 6 minutes
 python science/virtual.py     # 40 made-up eyes, about 20 minutes
 python science/shapes_virtual.py  # the site's alphabet in those eyes, about 13 minutes
+python science/broken.py      # broken electrodes, about 6 minutes
+python science/electrodes_known.py  # electrodes known, eye not, about 14 minutes
+node science/maker.mjs && python science/maker.py  # the site's alphabet maker, about 11 minutes
+python science/broken_summary.py  # puts the last three together
+python science/glimpses.py    # why the model misses people's scores, about 5 minutes
 python science/export.py      # numbers for the site
-python science/figures.py     # figures (also needs matplotlib)
+python science/figures.py     # pictures for the site (also needs matplotlib)
+python science/paper_figures.py  # figures for the paper, then: cd paper && pdflatex paper.tex
 ```
 
 ## What is where
@@ -62,12 +88,13 @@ python science/figures.py     # figures (also needs matplotlib)
 | `science/reader.py` | The simulated reader and the symbol picker |
 | `results/` | Every number behind the paper and the site |
 | `docs/alphabet.csv` | The 26 symbols: which electrodes to switch on for each letter |
+| `docs/js/make.js` | The alphabet maker for broken electrodes |
 | `docs/` | The website. `docs/js/model.js` runs the same model live |
 | `ANALYSIS.md` | The plan, uploaded first, and every change to it |
 
 ## Limits
 
-Simulation only. No implant user or any other person has tested these symbols. Four eyes is a small group, and person 1 really had an older 16 electrode implant. Fading, flicker, eye movement and learning are left out. This is not medical advice.
+Simulation only. No implant user or any other person has tested these symbols. Which electrodes fail is a guess: they were broken at random. Four eyes is a small group, and person 1 really had an older 16 electrode implant. Fading, flicker, eye movement and learning are left out. This is not medical advice.
 
 ## Sources
 
@@ -82,6 +109,6 @@ Simulation only. No implant user or any other person has tested these symbols. F
 
 ## AI use
 
-I used Claude for research and coding. I chose the idea and reviewed the work.
+I researched this together with Claude and used Claude for coding. The full AI use note is on the Devpost page.
 
 MIT licence for the code.

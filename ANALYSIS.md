@@ -93,3 +93,27 @@ Added after the main result was known.
 **Measure.** Noise tolerance as in the main test (26 choices, 72.3%), one-degree picture grid. A user for whom even set 3 can't reach 72.3% without noise is counted as "no alphabet works" and left out of the average. We say how many.
 
 **Rule, fixed now.** If the shared set keeps at least 90% of set 3 on average, one alphabet is enough even with broken electrodes. If not, we say so in the summary, and give the result for 40 or more, 20 to 39 and under 20 working electrodes.
+
+## A third plan: is it the eye, or the electrodes? (written December 29, before it was run)
+
+**What we had already seen.** The second plan was still running, with 47 of 96 made-up users done. The shared set was clearly falling below 90% of the personal set for people with few working electrodes. So we expect the answer to the second plan to be no.
+
+**Question.** The personal set there knows two things: how this eye smears light, and which electrodes work. Which one matters? Measuring the eye takes long sessions of a person drawing what they see. Which electrodes work is something the device's own checks can show.
+
+**One more set.** 4. **Electrodes known, eye not known**: picked from the same 4,000 shapes using this person's working electrodes, but the pictures from the other three eyes. It never uses the eye it is tested on.
+
+Same 96 made-up users, same broken electrodes, same measure and same share of the personal set.
+
+**Rule, fixed now.** If set 4 keeps at least 90% of the personal set on average, we say: an alphabet should be fitted to the implant's working electrodes, and the eye does not need to be measured. If not, we say both matter.
+
+## What the second and third plans found
+
+- **Second plan: the rule failed.** With real electrode counts the shared set kept 78.4% of the personal set on average, so one fixed alphabet is not enough. It kept 93.1% with 40 or more working electrodes, 83.2% with 20 to 39, and 40.4% with fewer than 20.
+- **Third plan: the rule passed.** The set that knew the working electrodes, but not the eye, kept 94.9% on average. The four eyes averaged 96%, 97%, 91% and 95%. The worst single user kept 86.7%.
+- One of the 96 made-up users (eye 4, 5 electrodes) was left out, as planned, because the personal search found no set that worked. The third set did work for that user, so the search missed one. A search like this never proves that a set is the best.
+- **When the plans were public.** The second plan was uploaded before its run (commit d2a43d2). The third was written before its run but uploaded after, because the browser used for uploads went offline.
+
+## Later additions (December 29)
+
+- `science/maker.mjs` and `science/maker.py` test the alphabet maker on the website, for the same 96 users. No rule was fixed for this.
+- `science/glimpses.py` looks at why the model misses real people's scores. It was not planned and came after the main result. The first check against people let the reader choose from all 26 letters. The trial was a closed-group test, and scores with the implant off (17.7%, 11.8%, 15.3%), which its authors call chance, fit guessing within a group of 8, 10 or 8. So this script picks from the group.
